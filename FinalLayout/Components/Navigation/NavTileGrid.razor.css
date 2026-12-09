@@ -72,3 +72,25 @@
 .nav-tile-action:hover {
     text-decoration: underline;
 }
+
+@media (min-width: 992px) {
+    .nav-tile-grid {
+        border: 1px solid var(--kendo-color-border);
+        border-radius: var(--kendo-border-radius-lg);
+        background-color: var(--kendo-color-surface);
+        color: var(--kendo-color-on-surface);
+        padding: var(--kendo-spacing-3);
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-tile-link {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .nav-tile-icon, .nav-tile-body {
+        width: 100%;
+    }
+}

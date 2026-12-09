@@ -1,14 +1,14 @@
 ﻿<TelerikMediaQuery Media="@Breakpoints.Small"
-                   OnChange="@ResponsiveState.SetSmallAsync" />
+                   OnChange="@((bool matches) => ResponsiveState.IsSmallUp = matches)" />
 
 <TelerikMediaQuery Media="@Breakpoints.Medium"
-                   OnChange="@ResponsiveState.SetMediumAsync" />
+                   OnChange="@((bool matches) => ResponsiveState.IsMediumUp = matches)" />
 
 <TelerikMediaQuery Media="@Breakpoints.Large"
-                   OnChange="@ResponsiveState.SetLargeAsync" />
+                   OnChange="@((bool matches) => ResponsiveState.IsLargeUp = matches)" />
 
 <TelerikMediaQuery Media="@Breakpoints.ExtraLarge"
-                   OnChange="@ResponsiveState.SetExtraLargeAsync" />
+                   OnChange="@((bool matches) => ResponsiveState.IsExtraLargeUp = matches)" />
 
 <TelerikMediaQuery Media="@Breakpoints.ExtraExtraLarge"
-                   OnChange="@ResponsiveState.SetExtraExtraLargeAsync" />
+                   OnChange="@((bool matches) => ResponsiveState.IsExtraExtraLargeUp = matches)" />

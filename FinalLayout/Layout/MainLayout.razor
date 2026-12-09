@@ -22,21 +22,20 @@ else
                  SelectedItem="@SelectedItem"
                  Width="300px"
                  Class="page-content"
-                 @bind-Expanded:get="@ShellState.DrawerExpanded"
-                 @bind-Expanded:set="@ShellState.SetDrawerExpandedAsync">
+                 @bind-Expanded="@ShellState.DrawerExpanded">
     <Template>
       <div class="k-drawer-items">
         <ul>
           @if (DrawerMiniMode)
           {
-            <li class="k-drawer-item" @onclick="@ShellState.ToggleExpandedAsync">
+            <li class="k-drawer-item" @onclick="@ShellState.ToggleDrawer">
               <TelerikSvgIcon Icon="@SvgIcon.Menu" Class="k-ml-auto" />
             </li>
             <li class="k-drawer-item k-drawer-separator" role="separator"></li>
           }
           else if (DrawerMode == DrawerMode.Overlay && ShellState.DrawerExpanded)
           {
-            <li class="k-drawer-item" @onclick="@ShellState.ToggleExpandedAsync">
+            <li class="k-drawer-item" @onclick="@ShellState.ToggleDrawer">
               <TelerikSvgIcon Icon="@SvgIcon.X" Class="k-ml-auto" />
             </li>
             <li class="k-drawer-item k-drawer-separator" role="separator"></li>

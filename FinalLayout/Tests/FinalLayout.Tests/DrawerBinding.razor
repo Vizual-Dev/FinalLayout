@@ -2,7 +2,7 @@
 @using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Web
 
-<input type="checkbox" @bind:get="State.DrawerExpanded" @bind:set="State.SetDrawerExpandedAsync" />
+<input type="checkbox" @bind="State.DrawerExpanded" />
 <span>@State.DrawerExpanded</span>
 
 @code {

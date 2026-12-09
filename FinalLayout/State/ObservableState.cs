@@ -1,41 +1,21 @@
-﻿namespace FinalLayout.State;
+﻿using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
-internal abstract class ObservableState
+namespace FinalLayout.State;
+
+// see: https://learn.microsoft.com/en-us/aspnet/core/blazor/components/cascading-values-and-parameters?view=aspnetcore-11.0#root-level-cascading-values-with-notifications
+internal abstract class ObservableState : INotifyPropertyChanged
 {
-    public event Func<Task>? Changed;
+    public event PropertyChangedEventHandler? PropertyChanged;
 
-    protected async Task NotifyChangedAsync()
+    protected void SetValue<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
     {
-        var handlers = Changed;
-        if (handlers is null)
+        if (EqualityComparer<T>.Default.Equals(field, value))
         {
             return;
         }
 
-        foreach (Func<Task> handler in handlers.GetInvocationList())
-        {
-            await handler();
-        }
-    }
-
-    /// <summary>
-    /// Changes the value before notifying subscribers in registration order.
-    /// </summary>
-    /// <remarks>
-    /// The first notification failure propagates without rolling back the value;
-    /// later subscribers are skipped. Equal values do not notify, even after failure.
-    /// Completion means notification callbacks finished, not that rendering finished.
-    /// Blazor handles component lifecycle and rendering errors separately.
-    /// Overlapping updates can interleave; callers should await each update.
-    /// </remarks>
-    protected Task SetValueAsync<T>(ref T field, T value)
-    {
-        if (EqualityComparer<T>.Default.Equals(field, value))
-        {
-            return Task.CompletedTask;
-        }
-
         field = value;
-        return NotifyChangedAsync();
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

@@ -6,105 +6,51 @@ namespace FinalLayout.Tests;
 public class ObservableStateTests
 {
     [Fact]
-    public async Task EqualValuesDoNotNotifyAndChangesNeedNoSubscribers()
+    public void ChangesNotifyAfterAssignmentAndEqualValuesDoNotNotify()
     {
-        var state = new ShellState();
-        await state.SetDrawerExpandedAsync(true);
+        var state = new ShellState { DrawerExpanded = true };
+        var notifications = new List<(object? Sender, string? Property, bool Value)>();
+        state.PropertyChanged += (sender, args) =>
+            notifications.Add((sender, args.PropertyName, state.DrawerExpanded));
 
-        var calls = 0;
-        state.Changed += () =>
-        {
-            calls++;
-            return Task.CompletedTask;
-        };
+        state.DrawerExpanded = true;
+        Assert.Empty(notifications);
 
-        await state.SetDrawerExpandedAsync(true);
-        Assert.Equal(0, calls);
-
-        await state.SetDrawerExpandedAsync(false);
-        Assert.Equal(1, calls);
-        Assert.False(state.DrawerExpanded);
+        state.DrawerExpanded = false;
+        var notification = Assert.Single(notifications);
+        Assert.Same(state, notification.Sender);
+        Assert.Equal(nameof(ShellState.DrawerExpanded), notification.Property);
+        Assert.False(notification.Value);
     }
 
     [Fact]
-    public async Task ValueChangesBeforeSubscribersCompleteAndSubscribersAreAwaitedInOrder()
+    public void ResponsivePropertiesNotifyTheirNamesAndUpdateDerivedBreakpoints()
     {
-        var state = new ShellState();
-        var first = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var second = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var secondStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var calls = new List<int>();
-        state.Changed += () =>
-        {
-            calls.Add(1);
-            return first.Task;
-        };
-        state.Changed += () =>
-        {
-            calls.Add(2);
-            secondStarted.SetResult();
-            return second.Task;
-        };
+        var state = new ResponsiveState();
+        var notifications = new List<string?>();
+        state.PropertyChanged += (_, args) => notifications.Add(args.PropertyName);
 
-        var update = state.SetDrawerExpandedAsync(true);
+        Assert.True(state.IsExtraSmall);
+        state.IsSmallUp = true;
+        Assert.True(state.IsSmall);
+        state.IsMediumUp = true;
+        Assert.True(state.IsMedium);
+        state.IsLargeUp = true;
+        Assert.True(state.IsLarge);
+        state.IsExtraLargeUp = true;
+        Assert.True(state.IsExtraLarge);
+        state.IsExtraExtraLargeUp = true;
+        Assert.True(state.IsExtraExtraLarge);
+        state.IsExtraExtraLargeUp = true;
 
-        Assert.True(state.DrawerExpanded);
-        Assert.False(update.IsCompleted);
-        Assert.Equal(new[] { 1 }, calls);
-
-        first.SetResult();
-        await secondStarted.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        Assert.False(update.IsCompleted);
-        Assert.Equal(new[] { 1, 2 }, calls);
-
-        second.SetResult();
-        await update.WaitAsync(TimeSpan.FromSeconds(5));
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task NotificationFailureKeepsValueStopsLaterSubscribersAndSameValueDoesNotRetry(bool throwSynchronously)
-    {
-        var state = new ShellState();
-        var failure = new InvalidOperationException("Notification failed.");
-        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var calls = new List<int>();
-        state.Changed += () =>
-        {
-            calls.Add(1);
-            return Task.CompletedTask;
-        };
-        state.Changed += () =>
-        {
-            calls.Add(2);
-            if (throwSynchronously)
-            {
-                throw failure;
-            }
-
-            return completion.Task;
-        };
-        state.Changed += () =>
-        {
-            calls.Add(3);
-            return Task.CompletedTask;
-        };
-
-        var update = state.SetDrawerExpandedAsync(true);
-        Assert.True(state.DrawerExpanded);
-        if (!throwSynchronously)
-        {
-            Assert.False(update.IsCompleted);
-            completion.SetException(failure);
-        }
-
-        var actual = await Assert.ThrowsAsync<InvalidOperationException>(() => update);
-        Assert.Same(failure, actual);
-        Assert.True(state.DrawerExpanded);
-        Assert.Equal(new[] { 1, 2 }, calls);
-
-        await state.SetDrawerExpandedAsync(true);
-        Assert.Equal(new[] { 1, 2 }, calls);
+        Assert.Equal(
+            [
+                nameof(ResponsiveState.IsSmallUp),
+                nameof(ResponsiveState.IsMediumUp),
+                nameof(ResponsiveState.IsLargeUp),
+                nameof(ResponsiveState.IsExtraLargeUp),
+                nameof(ResponsiveState.IsExtraExtraLargeUp),
+            ],
+            notifications);
     }
 }

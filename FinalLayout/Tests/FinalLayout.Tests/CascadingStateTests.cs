@@ -1,9 +1,13 @@
 using System.Reflection;
 using Bunit;
+using Bunit.TestDoubles;
+using FinalLayout.Components;
 using FinalLayout.Extensions;
+using FinalLayout.Layout;
 using FinalLayout.State;
 using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
+using Telerik.Blazor.Components;
 using Xunit;
 
 namespace FinalLayout.Tests;
@@ -11,7 +15,7 @@ namespace FinalLayout.Tests;
 public class CascadingStateTests
 {
     [Fact]
-    public async Task AwaitedUpdatesAndAsyncBindingNotifyOtherCascadingConsumers()
+    public async Task PropertyUpdatesAndBindingNotifyOtherCascadingConsumers()
     {
         await using var context = new BunitContext();
         context.Services.AddObservableState<ShellState>();
@@ -19,7 +23,7 @@ public class CascadingStateTests
         var writer = context.Render<DrawerBinding>();
         var reader = context.Render<DrawerBinding>();
 
-        await state.SetDrawerExpandedAsync(true);
+        state.DrawerExpanded = true;
         reader.WaitForAssertion(() => Assert.Equal("True", reader.Find("span").TextContent));
         writer.WaitForAssertion(() => Assert.True(writer.Find("input").HasAttribute("checked")));
 
@@ -29,37 +33,32 @@ public class CascadingStateTests
         reader.WaitForAssertion(() => Assert.Equal("False", reader.Find("span").TextContent));
     }
 
-    [Fact]
-    public async Task AsyncBindingAwaitsNotificationCallbacks()
+    [Theory]
+    [InlineData(Breakpoints.Small, nameof(ResponsiveState.IsSmallUp))]
+    [InlineData(Breakpoints.Medium, nameof(ResponsiveState.IsMediumUp))]
+    [InlineData(Breakpoints.Large, nameof(ResponsiveState.IsLargeUp))]
+    [InlineData(Breakpoints.ExtraLarge, nameof(ResponsiveState.IsExtraLargeUp))]
+    [InlineData(Breakpoints.ExtraExtraLarge, nameof(ResponsiveState.IsExtraExtraLargeUp))]
+    public async Task MediaQueryCallbackUpdatesMatchingProperty(string media, string propertyName)
     {
         await using var context = new BunitContext();
-        context.Services.AddObservableState<ShellState>();
-        var state = context.Services.GetRequiredService<ShellState>();
-        var writer = context.Render<DrawerBinding>();
-        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        Func<Task> handler = () =>
-        {
-            started.SetResult();
-            return completion.Task;
-        };
-        state.Changed += handler;
-        try
-        {
-            var change = writer.Find("input").ChangeAsync(new ChangeEventArgs { Value = true });
-            await started.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        context.Services.AddObservableState<ResponsiveState>();
+        context.ComponentFactories.AddStub<TelerikMediaQuery>();
+        var state = context.Services.GetRequiredService<ResponsiveState>();
+        var notifications = new List<string?>();
+        state.PropertyChanged += (_, args) => notifications.Add(args.PropertyName);
+        var provider = context.Render<ResponsiveStateProvider>();
+        var query = provider.FindComponents<Stub<TelerikMediaQuery>>()
+            .Single(component => component.Instance.Parameters.Get(p => p.Media) == media);
+        var callback = query.Instance.Parameters.Get(p => p.OnChange);
 
-            Assert.True(state.DrawerExpanded);
-            Assert.False(change.IsCompleted);
+        await provider.InvokeAsync(() => callback.InvokeAsync(true));
+        Assert.True((bool)typeof(ResponsiveState).GetProperty(propertyName)!.GetValue(state)!);
+        Assert.Equal([propertyName], notifications);
 
-            completion.SetResult();
-            await change.WaitAsync(TimeSpan.FromSeconds(5));
-        }
-        finally
-        {
-            state.Changed -= handler;
-            completion.TrySetResult();
-        }
+        await provider.InvokeAsync(() => callback.InvokeAsync(false));
+        Assert.False((bool)typeof(ResponsiveState).GetProperty(propertyName)!.GetValue(state)!);
+        Assert.Equal([propertyName, propertyName], notifications);
     }
 
     [Fact]
@@ -69,13 +68,13 @@ public class CascadingStateTests
         context.Services.AddObservableState<ShellState>();
         var state = context.Services.GetRequiredService<ShellState>();
         context.Render<DrawerBinding>();
-        var changed = typeof(ObservableState).GetField("Changed", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        var changed = typeof(ObservableState).GetField("PropertyChanged", BindingFlags.Instance | BindingFlags.NonPublic)!;
 
         Assert.Single(((Delegate)changed.GetValue(state)!).GetInvocationList());
 
         await context.DisposeAsync();
 
         Assert.Null(changed.GetValue(state));
-        await state.SetDrawerExpandedAsync(true);
+        state.DrawerExpanded = true;
     }
 }

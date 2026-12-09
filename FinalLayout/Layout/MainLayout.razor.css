@@ -11,7 +11,20 @@
         overflow-x: hidden;
     }
 
-.draw-contents {
+.drawer-button {
+    margin-top: var(--kendo-spacing-0\.5);
+    margin-bottom: var(--kendo-spacing-4);
+}
+
+.drawer-contents {
     padding-block: var(--kendo-spacing-3);
     padding-inline: var(--kendo-spacing-3);
+}
+
+.k-drawer-item {
+    border-radius: var(--kendo-border-radius-lg);
+}
+
+.k-drawer-separator {
+    margin: var(--kendo-spacing-1) 0;
 }

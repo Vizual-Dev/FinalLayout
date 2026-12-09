@@ -1,5 +1,5 @@
 ﻿.heading-continer {
-    padding-block: var(--kendo-spacing-3);
+    padding-bottom: var(--kendo-spacing-1);
     padding-inline: var(--kendo-spacing-3);
     user-select: none;
     border-bottom: 1px solid var(--kendo-color-border);
@@ -8,6 +8,8 @@
 .heading-text {
     font-size: var(--kendo-font-size-xl);
     font-weight: var(--kendo-font-weight-semibold);
+    line-height: 1;
+    margin-bottom: var(--kendo-spacing-1);
 }
 
 .heading-description {

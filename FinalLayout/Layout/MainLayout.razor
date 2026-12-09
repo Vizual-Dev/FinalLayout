@@ -11,11 +11,20 @@
 }
 else
 {
-  <AppBar />
+  <AppBar>
+    <DrawerButton>
+      <TelerikButton ButtonType="ButtonType.Button"
+                     FillMode="@ThemeConstants.Button.FillMode.Flat"
+                     Icon="@SvgIcon.Menu"
+                     Class="k-ml-auto"
+                     OnClick="@ToggleDrawerAsync" />
+    </DrawerButton>
+  </AppBar>
 }
 
 <div class="page">
-  <TelerikDrawer TItem="@DrawerItem"
+  <TelerikDrawer @ref="@_drawer"
+                 TItem="@DrawerItem"
                  Data="Data"
                  MiniMode="@DrawerMiniMode"
                  Mode="@DrawerMode"
@@ -28,17 +37,23 @@ else
         <ul>
           @if (DrawerMiniMode)
           {
-            <li class="k-drawer-item" @onclick="@ShellState.ToggleDrawer">
-              <TelerikSvgIcon Icon="@SvgIcon.Menu" Class="k-ml-auto" />
+            <li class="@DrawerButtonContainerClass">
+              <TelerikButton ButtonType="ButtonType.Button"
+                             FillMode="@ThemeConstants.Button.FillMode.Flat"
+                             Icon="@SvgIcon.Menu"
+                             Class="k-ml-auto"
+                             OnClick="@ToggleDrawerAsync" />
             </li>
-            <li class="k-drawer-item k-drawer-separator" role="separator"></li>
           }
           else if (DrawerMode == DrawerMode.Overlay && ShellState.DrawerExpanded)
           {
-            <li class="k-drawer-item" @onclick="@ShellState.ToggleDrawer">
-              <TelerikSvgIcon Icon="@SvgIcon.X" Class="k-ml-auto" />
+            <li class="k-text-right" @onclick="@ToggleDrawerAsync">
+              <TelerikButton ButtonType="ButtonType.Button"
+                             FillMode="@ThemeConstants.Button.FillMode.Flat"
+                             Icon="@SvgIcon.X"
+                             Class="k-ml-auto"
+                             OnClick="@ToggleDrawerAsync" />
             </li>
-            <li class="k-drawer-item k-drawer-separator" role="separator"></li>
           }
 
           @foreach (var item in Data)
@@ -96,8 +111,6 @@ else
     </DrawerContent>
   </TelerikDrawer>
 </div>
-
-
 
 <div id="blazor-error-ui">
   An unhandled error has occurred.

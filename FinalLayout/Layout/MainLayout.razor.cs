@@ -14,6 +14,8 @@ public partial class MainLayout(NavigationManager navigationManager)
     [CascadingParameter]
     private ResponsiveState ResponsiveState { get; set; } = default!;
 
+    private TelerikDrawer<DrawerItem> _drawer = default!;
+
     public IEnumerable<DrawerItem> Data { get; set; } = [];
     public DrawerItem SelectedItem { get; set; } = null!;
     public DrawerItem? SelectedSubItem { get; set; }
@@ -21,6 +23,8 @@ public partial class MainLayout(NavigationManager navigationManager)
     private bool DrawerMiniMode => ResponsiveState.IsSmallUp;
     private DrawerMode DrawerMode =>
         ResponsiveState.IsSmallUp ? DrawerMode.Push : DrawerMode.Overlay;
+    private string DrawerButtonContainerClass =>
+        ShellState.DrawerExpanded ? "k-text-right" : "k-text-center";
 
     protected override void OnInitialized()
     {
@@ -50,6 +54,11 @@ public partial class MainLayout(NavigationManager navigationManager)
         ];
 
         SelectedItem = Data.First();
+    }
+
+    private async Task ToggleDrawerAsync()
+    {
+        await _drawer.ToggleAsync();
     }
 
     private void OnItemSelected(DrawerItem item, bool isSubItem)

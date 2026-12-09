@@ -2,10 +2,7 @@
   @if (!ResponsiveState.IsSmallUp)
   {
     <AppBarSection>
-      <TelerikButton ButtonType="ButtonType.Button"
-                     FillMode="@ThemeConstants.Button.FillMode.Flat"
-                     Icon="@SvgIcon.Menu"
-                     OnClick="@ShellState.ToggleDrawer" />
+      @DrawerButton
     </AppBarSection>
   }
 

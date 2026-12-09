@@ -83,3 +83,8 @@ h1:focus {
     padding-block: 0;
     padding-top: var(--kendo-spacing-1);
 }
+
+.large-icon .k-svg-icon {
+    --kendo-icon-size: 24px;
+    --kendo-icon-size-md: 24px;
+}

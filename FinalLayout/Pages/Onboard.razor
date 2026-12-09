@@ -1,0 +1,8 @@
+﻿@attribute [Microsoft.AspNetCore.Components.Route(Routes.Onboard)]
+@inject IStringLocalizer<Onboard> Localizer
+
+<PageTitle>@Localizer[_node.Text] | Captureit</PageTitle>
+
+<SectionContent SectionName="Header">
+  <Header Text="@_node.Text" Description="@_node.Description" />
+</SectionContent>

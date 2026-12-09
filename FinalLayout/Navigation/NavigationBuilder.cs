@@ -28,10 +28,11 @@ public sealed partial class NavigationBuilder
         string text,
         ISvgIcon icon,
         Action<HubBuilder> configure,
-        string? description = null
+        string? description = null,
+        IReadOnlyList<NavAction>? actions = null
     )
     {
-        _roots.Add(CreateHub(key, text, icon, configure, description));
+        _roots.Add(CreateHub(key, text, icon, configure, description, actions));
         return this;
     }
 
@@ -217,7 +218,8 @@ public sealed partial class NavigationBuilder
         string text,
         ISvgIcon icon,
         Action<HubBuilder> configure,
-        string? description
+        string? description = null,
+        IReadOnlyList<NavAction>? actions = null
     )
     {
         ArgumentNullException.ThrowIfNull(configure);
@@ -233,6 +235,7 @@ public sealed partial class NavigationBuilder
             Route = Routes.Hub(key),
             Icon = icon,
             Children = builder.Nodes,
+            Actions = actions is null ? [] : [.. actions],
         };
     }
 
@@ -259,10 +262,11 @@ public sealed partial class NavigationBuilder
             string text,
             ISvgIcon icon,
             Action<HubBuilder> configure,
-            string? description = null
+            string? description = null,
+            IReadOnlyList<NavAction>? actions = null
         )
         {
-            _nodes.Add(CreateHub(key, text, icon, configure, description));
+            _nodes.Add(CreateHub(key, text, icon, configure, description, actions));
             return this;
         }
     }

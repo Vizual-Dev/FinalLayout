@@ -11,4 +11,7 @@
                      Width="100%">
 </TelerikDropDownList>
 
-@_error
+@if (!string.IsNullOrWhiteSpace(_error))
+{
+  <div class="k-my-1 k-text-error">@_error</div>
+}

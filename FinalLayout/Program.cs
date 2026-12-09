@@ -20,4 +20,6 @@ builder.Services.AddObservableState<ShellState>();
 builder.Services.AddObservableState<ResponsiveState>();
 builder.Services.AddSingleton<ThemeService>();
 
+builder.Services.AddLocalization();
+
 await builder.Build().RunAsync();

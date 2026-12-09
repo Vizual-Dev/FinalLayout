@@ -1,0 +1,14 @@
+﻿@using FinalLayout.Theme
+
+<TelerikDropDownList Data="@ThemeCatalog.Swatches"
+                     TItem="@ThemeSwatch"
+                     TValue="@string"
+                     TextField="@nameof(ThemeSwatch.Name)"
+                     ValueField="@nameof(ThemeSwatch.Id)"
+                     Value="@themeService.CurrentTheme.Id"
+                     ValueChanged="@OnThemeChangedAsync"
+                     Enabled="@(Enabled && !_isLoading)"
+                     Width="100%">
+</TelerikDropDownList>
+
+@_error

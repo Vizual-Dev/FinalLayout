@@ -1,0 +1,11 @@
+@using FinalLayout.State
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+
+<input type="checkbox" @bind:get="State.DrawerExpanded" @bind:set="State.SetDrawerExpandedAsync" />
+<span>@State.DrawerExpanded</span>
+
+@code {
+    [CascadingParameter]
+    private ShellState State { get; set; } = default!;
+}

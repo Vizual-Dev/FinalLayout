@@ -1,0 +1,17 @@
+.k-drawer-items {
+    height: 100dvh;
+}
+
+    .k-drawer-items ul {
+        margin: 0;
+        padding: 0;
+        flex-grow: 1;
+        flex-shrink: 1;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+.draw-contents {
+    padding-block: var(--kendo-spacing-3);
+    padding-inline: var(--kendo-spacing-3);
+}

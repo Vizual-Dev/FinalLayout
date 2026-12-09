@@ -1,0 +1,15 @@
+﻿.heading-continer {
+    padding-block: var(--kendo-spacing-3);
+    padding-inline: var(--kendo-spacing-3);
+    user-select: none;
+    border-bottom: 1px solid var(--kendo-color-border);
+}
+
+.heading-text {
+    font-size: var(--kendo-font-size-xl);
+    font-weight: var(--kendo-font-weight-semibold);
+}
+
+.heading-description {
+    font-size: var(--kendo-font-size-sm);
+}

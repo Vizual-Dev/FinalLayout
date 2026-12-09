@@ -1,0 +1,13 @@
+﻿.app-toolbar {
+    position: fixed;
+    top: 1rem;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: var(--kendo-spacing-2);
+    border: 1px solid var(--kendo-color-border);
+    border-radius: var(--kendo-border-radius-lg);
+    background-color: var(--kendo-color-base);
+    color: var(--kendo-color-on-base);
+    right: 1rem;
+}

@@ -1,0 +1,18 @@
+﻿<TelerikAppBar ThemeColor="@ThemeConstants.AppBar.ThemeColor.Primary">
+  @if (!ResponsiveState.IsSmallUp)
+  {
+    <AppBarSection>
+      <TelerikButton ButtonType="ButtonType.Button"
+                     FillMode="@ThemeConstants.Button.FillMode.Flat"
+                     Icon="@SvgIcon.Menu"
+                     OnClick="@ShellState.ToggleExpandedAsync" />
+    </AppBarSection>
+  }
+
+  <AppBarSpacer></AppBarSpacer>
+
+  <AppBarSection>
+    <AppNotifications />
+    <AppUserProfile ThemeColor="@ThemeConstants.Avatar.ThemeColor.Secondary" />
+  </AppBarSection>
+</TelerikAppBar>

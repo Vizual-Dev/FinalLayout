@@ -1,0 +1,17 @@
+﻿@page "/"
+@page "/home"
+@using Microsoft.AspNetCore.Components.Sections
+
+<PageTitle>Home | Telerik Blazor App</PageTitle>
+
+<SectionContent SectionName="Header">
+  <Header Breadcrumbs="@Breadcrumbs" Text="Home" Description="Welcome to Captureit" />
+</SectionContent>
+
+<h1>Hello</h1>
+
+@code {
+  private IEnumerable<BreadcrumbItem> Breadcrumbs = [
+  new BreadcrumbItem { Text = "Home", Url = "/" }
+  ];
+}

@@ -1,0 +1,26 @@
+﻿<TelerikButton Id="@_anchorId"
+               Icon="@Icon"
+               Title="@Title"
+               AriaLabel="@Title"
+               ButtonType="@ButtonType.Button"
+               FillMode="@ThemeConstants.Button.FillMode.Flat"
+               Class="app-toolbar-button"
+               @* Size="@DemoSettings.AppToolbarSize" *@
+               OnClick="@TogglePopup">
+  @ButtonContent
+</TelerikButton>
+
+<TelerikPopup @ref="_popup"
+              AnchorSelector="@($"#{_anchorId}")"
+              AnchorHorizontalAlign="@PopupAnchorHorizontalAlign.Right"
+              AnchorVerticalAlign="@PopupAnchorVerticalAlign.Bottom"
+              HorizontalAlign="@PopupHorizontalAlign.Right"
+              VerticalAlign="@PopupVerticalAlign.Top"
+              VerticalOffset="12"
+              Width="@PopupWidth"
+              HideOnOutsideClick="true"
+              OnHide="@OnPopupHide">
+  <div class="app-toolbar-popup-content">
+    @PopupContent?.Invoke(this)
+  </div>
+</TelerikPopup>

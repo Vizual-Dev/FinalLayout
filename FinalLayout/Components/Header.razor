@@ -1,0 +1,8 @@
+﻿<div class="heading-continer">
+  <TelerikBreadcrumb Data="@Breadcrumbs" Size="@ThemeConstants.Breadcrumb.Size.Medium" />
+  <div class="heading-text">@Text</div>
+  @if (!string.IsNullOrWhiteSpace(Description))
+  {
+    <div class="heading-description">@Description</div>
+  }
+</div>

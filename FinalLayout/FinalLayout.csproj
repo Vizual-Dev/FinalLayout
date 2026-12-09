@@ -22,8 +22,4 @@
     <PackageReference Include="Telerik.UI.for.Blazor" Version="*" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Navigation\" />
-  </ItemGroup>
-
 </Project>

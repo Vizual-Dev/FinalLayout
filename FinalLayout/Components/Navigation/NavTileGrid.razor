@@ -1,0 +1,39 @@
+@inject IStringLocalizer<NavTileGrid> Localizer
+
+@if (Nodes.Count > 0)
+{
+    <div class="nav-tile-grid">
+        @foreach (var node in Nodes)
+        {
+            <div @key="node.Key" class="nav-tile">
+                <a class="nav-tile-link" href="@node.Route">
+                    @if (node.Icon is not null)
+                    {
+                        <div class="nav-tile-icon">
+                            <TelerikSvgIcon Icon="@node.Icon" Size="@ThemeConstants.SvgIcon.Size.Large" />
+                        </div>
+                    }
+                    <div class="nav-tile-body">
+                        <div class="nav-tile-title">@Localizer[node.Text]</div>
+                        @if (!string.IsNullOrWhiteSpace(node.Description))
+                        {
+                            <div class="nav-tile-description">@Localizer[node.Description]</div>
+                        }
+                    </div>
+                </a>
+                @if (node.Actions.Count > 0)
+                {
+                    <div class="nav-tile-actions">
+                        @foreach (var action in node.Actions)
+                        {
+                            <a @key="action.Route" class="nav-tile-action" href="@action.Route">
+                                <TelerikSvgIcon Icon="@action.Icon" Size="@ThemeConstants.SvgIcon.Size.Small" />
+                                <span>@Localizer[action.Text]</span>
+                            </a>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+}

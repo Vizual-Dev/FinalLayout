@@ -1,6 +1,6 @@
 ﻿@inject IStringLocalizer<Header> Localizer
 
-<TelerikBreadcrumb Data="@Breadcrumbs" Size="@ThemeConstants.Breadcrumb.Size.Small" />
+<NavBreadcrumbs />
 <div class="heading-continer">
   <div class="heading-text">@Localizer[Text]</div>
   @if (!string.IsNullOrWhiteSpace(Description))

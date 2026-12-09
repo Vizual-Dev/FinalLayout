@@ -1,19 +1,32 @@
 ﻿@page "/"
 @page "/home"
 @using Microsoft.AspNetCore.Components.Sections
+@inject NavigationTree NavigationTree
+@inject IStringLocalizer<Home> Localizer
 
-<PageTitle>Home | Telerik Blazor App</PageTitle>
+<PageTitle>@Localizer[_home.Text] | Captureit</PageTitle>
 
 <SectionContent SectionName="Header">
-  <Header Breadcrumbs="@Breadcrumbs" Text="Home" Description="Welcome to Captureit" />
+    <Header Text="@_home.Text" Description="@_home.Description" />
 </SectionContent>
 
-<h1>Hello</h1>
+<div class="home-sections">
+    @foreach (var group in _groups)
+    {
+        <section @key="group.Key" class="home-section">
+            <h2 class="home-section-title">@Localizer[group.Text]</h2>
+            <NavTileGrid Nodes="@group.Children" />
+        </section>
+    }
+</div>
 
 @code {
-  private IEnumerable<BreadcrumbItem> Breadcrumbs = [
-  new BreadcrumbItem { Text = "Home", Url = "/" },
-  new BreadcrumbItem { Text = "People", Url = "/" },
-  new BreadcrumbItem { Text = "Onboard", Url = "/" }
-  ];
+    private NavNode _home = default!;
+    private IReadOnlyList<NavNode> _groups = [];
+
+    protected override void OnInitialized()
+    {
+        _home = NavigationTree.Find(NavKeys.Home);
+        _groups = NavigationTree.Roots.Where(node => node.Kind == NavNodeKind.Group).ToList();
+    }
 }

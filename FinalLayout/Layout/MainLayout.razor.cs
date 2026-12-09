@@ -1,12 +1,15 @@
-﻿using FinalLayout.Models;
+﻿using FinalLayout.Navigation;
 using FinalLayout.State;
 using Microsoft.AspNetCore.Components;
 using Telerik.Blazor.Components;
-using Telerik.SvgIcons;
 
 namespace FinalLayout.Layout;
 
-public partial class MainLayout(NavigationManager navigationManager)
+public partial class MainLayout(
+    NavigationTree navigationTree,
+    NavigationContext navigationContext,
+    NavigationManager navigationManager
+) : IAsyncDisposable
 {
     [CascadingParameter]
     private ShellState ShellState { get; set; } = default!;
@@ -14,46 +17,52 @@ public partial class MainLayout(NavigationManager navigationManager)
     [CascadingParameter]
     private ResponsiveState ResponsiveState { get; set; } = default!;
 
-    private TelerikDrawer<DrawerItem> _drawer = default!;
-
-    public IEnumerable<DrawerItem> Data { get; set; } = [];
-    public DrawerItem SelectedItem { get; set; } = null!;
-    public DrawerItem? SelectedSubItem { get; set; }
+    private TelerikDrawer<NavNode> _drawer = default!;
+    private IReadOnlyList<IReadOnlyList<NavNode>> _sections = [];
+    private IReadOnlyList<NavNode> _drawerItems = [];
 
     private bool DrawerMiniMode => ResponsiveState.IsSmallUp;
     private DrawerMode DrawerMode =>
         ResponsiveState.IsSmallUp ? DrawerMode.Push : DrawerMode.Overlay;
-    private string DrawerButtonContainerClass =>
-        ShellState.DrawerExpanded ? "k-text-right" : "k-text-center";
+
+    private NavNode? ActiveTopLevelNode =>
+        navigationContext.CurrentNode is { Parent.Kind: NavNodeKind.Hub } node
+            ? node.Parent
+            : navigationContext.CurrentNode;
 
     protected override void OnInitialized()
     {
-        Data =
-        [
-            new DrawerItem
-            {
-                Id = "home",
-                Text = "Home",
-                Icon = SvgIcon.Home,
-                Url = "/",
-            },
-            new DrawerItem { Separator = true },
-            new DrawerItem
-            {
-                Id = "qr-code",
-                Text = "QR Code",
-                Icon = SvgIcon.QrCode,
-                Url = "/",
-            },
-            new DrawerItem
-            {
-                Id = "settings",
-                Text = "Settings",
-                Icon = SvgIcon.Gear,
-            },
-        ];
+        var sections = new List<IReadOnlyList<NavNode>>();
+        var topLevelPages = navigationTree
+            .Roots.Where(node => node.Kind != NavNodeKind.Group)
+            .ToList();
 
-        SelectedItem = Data.First();
+        if (topLevelPages.Count > 0)
+        {
+            sections.Add(topLevelPages);
+        }
+
+        foreach (var group in navigationTree.Roots.Where(node => node.Kind == NavNodeKind.Group))
+        {
+            sections.Add(group.Children);
+        }
+
+        _sections = sections;
+        _drawerItems = [.. sections.SelectMany(section => section)];
+
+        navigationContext.Changed += OnNavigationChanged;
+    }
+
+    private async void OnNavigationChanged()
+    {
+        try
+        {
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            await DispatchExceptionAsync(ex);
+        }
     }
 
     private async Task ToggleDrawerAsync()
@@ -61,51 +70,42 @@ public partial class MainLayout(NavigationManager navigationManager)
         await _drawer.ToggleAsync();
     }
 
-    private void OnItemSelected(DrawerItem item, bool isSubItem)
+    private void OnItemSelected(NavNode item)
     {
-        //if (DemoSettings.UseDashboard && AppState.DrawerExpanded && (isSubItem || (!isSubItem && !item.Items.Any())))
-        //{
-        //    AppState.DrawerExpanded = false;
-        //}
-        //else if (DemoSettings.UseDashboard && !AppState.DrawerExpanded && !isSubItem && item.Items.Any())
-        //{
-        //    AppState.DrawerExpanded = true;
-        //}
-
-        if (isSubItem)
+        if (item.Route is not null)
         {
-            SelectedSubItem = item;
-        }
-        else
-        {
-            SelectedItem = item;
-            SelectedSubItem = null;
-        }
-
-        if (item.Url is not null)
-        {
-            //NavigationManager.NavigateTo(Routes.AppRelative(item.Url));
-            navigationManager.NavigateTo(item.Url);
+            navigationManager.NavigateTo(item.Route);
         }
     }
 
-    private string GetSelectedItemClass(DrawerItem item)
+    private bool IsActiveOrAncestor(NavNode node)
     {
-        if (SelectedItem == null)
+        var current = navigationContext.CurrentNode;
+        return current is not null && (current == node || current.Parent == node);
+    }
+
+    private string GetSelectedItemClass(NavNode item)
+    {
+        var current = navigationContext.CurrentNode;
+        if (current is null)
         {
             return string.Empty;
         }
 
-        if (ShellState.DrawerExpanded && SelectedSubItem == item)
+        if (ShellState.DrawerExpanded)
         {
-            return "k-selected";
+            return current == item ? "k-selected" : string.Empty;
         }
 
-        if (SelectedItem == item && (!ShellState.DrawerExpanded || SelectedSubItem is null))
-        {
-            return "k-selected";
-        }
+        return current == item || current.Parent == item ? "k-selected" : string.Empty;
+    }
 
-        return string.Empty;
+    private string GetTooltipClass() =>
+        ShellState.DrawerExpanded ? string.Empty : "tooltip-target-right";
+
+    public ValueTask DisposeAsync()
+    {
+        navigationContext.Changed -= OnNavigationChanged;
+        return ValueTask.CompletedTask;
     }
 }

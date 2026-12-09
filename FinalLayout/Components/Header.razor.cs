@@ -1,15 +1,11 @@
-﻿using FinalLayout.Models;
-using Microsoft.AspNetCore.Components;
+﻿using Microsoft.AspNetCore.Components;
 
 namespace FinalLayout.Components;
 
 public partial class Header
 {
     [EditorRequired, Parameter]
-    public required IEnumerable<BreadcrumbItem> Breadcrumbs { get; set; }
-
-    [EditorRequired, Parameter]
-    public string Text { get; set; }
+    public string Text { get; set; } = string.Empty;
 
     [Parameter]
     public string? Description { get; set; }

@@ -3,6 +3,8 @@
 @layout TelerikLayout
 @inject IStringLocalizer<MainLayout> Localizer
 
+<TelerikTooltip TargetSelector=".tooltip-target-right" Position="TooltipPosition.Right" />
+
 @if (ResponsiveState.IsSmallUp)
 {
   <AppToolbar>
@@ -25,11 +27,11 @@ else
 
 <div class="page">
   <TelerikDrawer @ref="@_drawer"
-                 TItem="@DrawerItem"
-                 Data="Data"
+                 TItem="@NavNode"
+                 Data="@_drawerItems"
                  MiniMode="@DrawerMiniMode"
                  Mode="@DrawerMode"
-                 SelectedItem="@SelectedItem"
+                 SelectedItem="@ActiveTopLevelNode"
                  Width="300px"
                  Class="page-content"
                  @bind-Expanded="@ShellState.DrawerExpanded">
@@ -67,46 +69,48 @@ else
             </li>
           }
 
-          @foreach (var item in Data)
+          @for (var sectionIndex = 0; sectionIndex < _sections.Count; sectionIndex++)
           {
-            var itemText = item.Text ?? string.Empty;
-
-            if (item.Separator)
+            if (sectionIndex > 0)
             {
-              <li class="k-drawer-item k-drawer-separator" role="separator"></li>
+              <li @key="@($"sep-{sectionIndex}")" class="k-drawer-item k-drawer-separator" role="separator"></li>
             }
-            else
+
+            @foreach (var item in _sections[sectionIndex])
             {
-              <li @onclick="@(() => OnItemSelected(item, false))"
-                  class="k-drawer-item @GetSelectedItemClass(item)"
-                  style="white-space:nowrap"
+              var localizedItemText = Localizer[item.Text].Value;
+
+              <li @key="item.Key"
+                  @onclick="@(() => OnItemSelected(item))"
+                  class="k-drawer-item nav-drawer-item @GetTooltipClass() @GetSelectedItemClass(item)"
                   role="menuitem"
-                  aria-label="@(DrawerMiniMode == true && !string.IsNullOrWhiteSpace(itemText) ? Localizer[itemText].Value : null)">
+                  title="@localizedItemText"
+                  aria-label="@(DrawerMiniMode ? localizedItemText : null)">
                 <TelerikSvgIcon Icon="@item.Icon" />
 
                 @if (ShellState.DrawerExpanded)
                 {
                   <div>
-                    <div>@Localizer[itemText]</div>
+                    <div>@localizedItemText</div>
                   </div>
                 }
               </li>
 
-              @if (ShellState.DrawerExpanded && SelectedItem == item && item.Items is not null)
+              @if (ShellState.DrawerExpanded && item.Kind == NavNodeKind.Hub && IsActiveOrAncestor(item))
               {
-                @foreach (var subItem in item.Items)
+                @foreach (var subItem in item.Children)
                 {
-                  var subItemText = subItem.Text ?? string.Empty;
+                  var localizedSubItemText = Localizer[subItem.Text].Value;
 
-                  <li @onclick="@(() => OnItemSelected(subItem, true))"
-                      class="k-drawer-item k-ml-4 @GetSelectedItemClass(subItem)"
-                      style="white-space:nowrap"
+                  <li @key="subItem.Key"
+                      @onclick="@(() => OnItemSelected(subItem))"
+                      class="k-drawer-item nav-drawer-item k-ml-4 @GetSelectedItemClass(subItem)"
                       role="menuitem"
-                      aria-label="@(DrawerMiniMode && !string.IsNullOrWhiteSpace(subItemText) ? Localizer[subItemText].Value : null)">
+                      aria-label="@(DrawerMiniMode ? localizedSubItemText : null)">
                     <TelerikSvgIcon Icon="@subItem.Icon" />
 
                     <div>
-                      <div>@Localizer[subItemText]</div>
+                      <div>@localizedSubItemText</div>
                     </div>
                   </li>
                 }

@@ -1,5 +1,6 @@
 using FinalLayout;
 using FinalLayout.Extensions;
+using FinalLayout.Navigation;
 using FinalLayout.State;
 using FinalLayout.Theme;
 using Microsoft.AspNetCore.Components.Web;
@@ -19,6 +20,8 @@ builder.Services.AddTelerikBlazor();
 builder.Services.AddObservableState<ShellState>();
 builder.Services.AddObservableState<ResponsiveState>();
 builder.Services.AddSingleton<ThemeService>();
+builder.Services.AddSingleton(AppNavigation.Build());
+builder.Services.AddScoped<NavigationContext>();
 
 builder.Services.AddLocalization();
 

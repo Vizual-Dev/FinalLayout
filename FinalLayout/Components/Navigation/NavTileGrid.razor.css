@@ -1,0 +1,74 @@
+.nav-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--kendo-spacing-4);
+}
+
+.nav-tile {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--kendo-color-surface-alt, var(--kendo-color-surface));
+    border: 1px solid var(--kendo-color-border);
+    border-radius: var(--kendo-border-radius-lg);
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-tile:hover {
+    border-color: var(--kendo-color-primary);
+    box-shadow: var(--kendo-box-shadow-depth-2, 0 2px 6px rgba(0, 0, 0, 0.08));
+}
+
+.nav-tile-link {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--kendo-spacing-3);
+    padding: var(--kendo-spacing-4);
+    text-decoration: none;
+    color: inherit;
+    flex-grow: 1;
+}
+
+.nav-tile-icon {
+    flex-shrink: 0;
+    color: var(--kendo-color-primary);
+    padding-top: var(--kendo-spacing-0\.5);
+}
+
+.nav-tile-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--kendo-spacing-1);
+    min-width: 0;
+}
+
+.nav-tile-title {
+    font-size: var(--kendo-font-size-md);
+    font-weight: var(--kendo-font-weight-semibold);
+}
+
+.nav-tile-description {
+    font-size: var(--kendo-font-size-sm);
+    color: var(--kendo-color-subtle);
+}
+
+.nav-tile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kendo-spacing-2);
+    padding: var(--kendo-spacing-2) var(--kendo-spacing-4);
+    border-top: 1px solid var(--kendo-color-border);
+}
+
+.nav-tile-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kendo-spacing-1);
+    font-size: var(--kendo-font-size-sm);
+    color: var(--kendo-color-primary);
+    text-decoration: none;
+}
+
+.nav-tile-action:hover {
+    text-decoration: underline;
+}

@@ -20,6 +20,10 @@
     border-radius: var(--kendo-border-radius-lg);
 }
 
+.nav-drawer-item {
+    white-space: nowrap;
+}
+
 .k-drawer-separator {
     margin: var(--kendo-spacing-1) 0;
 }

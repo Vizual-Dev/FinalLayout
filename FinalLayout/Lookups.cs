@@ -53,4 +53,11 @@ public class Lookups
         new() { Value = 2, Text = "Salary" },
         new() { Value = 3, Text = "Weekly" },
     ];
+
+    public IReadOnlyList<TextAndValue<int>> Relationships { get; } =
+    [
+        new() { Value = 1, Text = "Parent" },
+        new() { Value = 2, Text = "Sibling" },
+        new() { Value = 3, Text = "Spouse" },
+    ];
 }

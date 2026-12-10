@@ -79,8 +79,3 @@ public record NextOfKinDto : IHasClientSideId
     public string? TelephoneNumber { get; set; }
     public string? MobileNumber { get; set; }
 }
-
-public interface IHasClientSideId
-{
-    Guid ClientSideId { get; set; }
-}

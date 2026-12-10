@@ -1,0 +1,169 @@
+﻿@inject Lookups Lookups
+
+<ScrollToTop />
+
+<TelerikGrid @ref="@_dataManager.GridRef"
+             TItem="@NextOfKinDto"
+             EditMode="@GridEditMode.Popup"
+             Data="@Input.NextOfKin"
+             Size="@FormSize"
+             @key="@Columns">
+  <GridToolBarTemplate>
+    <GridCommandButton Icon="@SvgIcon.Plus" OnClick="@(() => _dataManager.AddItemAsync())">Add Item</GridCommandButton>
+  </GridToolBarTemplate>
+  <GridSettings>
+    <GridPopupEditSettings Title="Next of kin"
+                           Width="600px" />
+    <GridPopupEditFormSettings Context="formContext"
+                               ButtonsLayout="FormButtonsLayout.End">
+      <FormTemplate>
+        @{
+          if (_dataManager.GridEditItem != (NextOfKinDto)formContext.Item)
+          {
+            // Setting GridEditItem unconditionally may
+            // reset the modified and unsaved values after re-render.
+            // Nullify GridEditItem when editing completes.
+            _dataManager.GridEditItem = (NextOfKinDto)formContext.Item;
+          }
+          <TelerikForm Id="nextOfKinForm"
+                       Model="@_dataManager.GridEditItem"
+                       AutoComplete="off"
+                       Size="@FormSize"
+                       Columns="@Columns"
+                       OnValidSubmit="@_dataManager.OnValidFormSubmitHandlerAsync">
+            <FormItems>
+              <FormGroup LabelText="Details">
+                <FormItem Field="@nameof(_dataManager.GridEditItem.RelationshipId)">
+                  <Template>
+                    <label for="relationshipId" class="k-label k-form-label">Relationship</label>
+
+                    <TelerikDropDownList Id="relationshipId"
+                                         AdaptiveMode="AdaptiveMode.Auto"
+                                         Data="@Lookups.Relationships"
+                                         Size="@FormSize"
+                                         @bind-Value="@_dataManager.GridEditItem.RelationshipId" />
+
+                    <TelerikValidationMessage For="@(() => _dataManager.GridEditItem.RelationshipId)" />
+                  </Template>
+                </FormItem>
+
+                <FormItem Field="@nameof(_dataManager.GridEditItem.TitleId)">
+                  <Template>
+                    <label for="titleId" class="k-label k-form-label">Title</label>
+
+                    <div class="k-form-field-wrap">
+                      <TelerikComboBox Id="titleId"
+                                       Data="@Lookups.Titles"
+                                       AdaptiveMode="AdaptiveMode.Auto"
+                                       @bind-Value="@_dataManager.GridEditItem.TitleId"
+                                       Width="100%"
+                                       Size="@FormSize" />
+
+                      <TelerikValidationMessage For="@(() => _dataManager.GridEditItem.TitleId)" />
+                    </div>
+                  </Template>
+                </FormItem>
+
+                <FormItem Field="@nameof(NextOfKinDto.FirstName)" LabelText="First Name" Class="required-field" />
+                <FormItem Field="@nameof(NextOfKinDto.MiddleNames)" LabelText="Middle Names" />
+                <FormItem Field="@nameof(NextOfKinDto.Surname)" LabelText="Surname" Class="required-field" />
+                <FormItem Field="@nameof(NextOfKinDto.KnownAs)" LabelText="Known As" />
+              </FormGroup>
+
+              <FormGroup LabelText="Address">
+                <FormItem Field="@nameof(NextOfKinDto.AddressLine1)" LabelText="House Name" />
+                <FormItem Field="@nameof(NextOfKinDto.AddressLine2)" LabelText="Street" />
+                <FormItem Field="@nameof(NextOfKinDto.AddressLine3)" LabelText="Town" />
+                <FormItem Field="@nameof(NextOfKinDto.AddressLine4)" LabelText="District" />
+                <FormItem Field="@nameof(NextOfKinDto.AddressLine5)" LabelText="County" />
+                <FormItem Field="@nameof(NextOfKinDto.Postcode)" LabelText="Postcode" />
+              </FormGroup>
+
+              <FormGroup LabelText="Contact Details" Columns="@ContactDetailsColumns" Class="@ContactDetailsClass">
+                <FormItem Field="@nameof(NextOfKinDto.Email)" LabelText="Email" Class="required-field" />
+                <FormItem Field="@nameof(NextOfKinDto.TelephoneNumber)" LabelText="Telephone" />
+                <FormItem Field="@nameof(NextOfKinDto.MobileNumber)" LabelText="Mobile" />
+              </FormGroup>
+            </FormItems>
+            <FormItemsTemplate Context="templateContext">
+              <VizualFormItemsTemplate FormContext="@templateContext" FormColumns="2" />
+            </FormItemsTemplate>
+            <FormButtons />
+          </TelerikForm>
+        }
+
+      </FormTemplate>
+      <ButtonsTemplate Context="buttonsContext">
+        @{
+          <TelerikButton ButtonType="@ButtonType.Submit"
+                         Form="nextOfKinForm"
+                         ThemeColor="@ThemeConstants.Button.ThemeColor.Primary">
+            @if (buttonsContext.IsNew)
+            {
+              <span>Add Item</span>
+            }
+            else
+            {
+              <span>Update Item</span>
+            }
+          </TelerikButton>
+
+          <TelerikButton ButtonType="@ButtonType.Button"
+                         OnClick="@_dataManager.CancelEditAsync">
+            @if (buttonsContext.IsNew)
+            {
+              <span>Cancel Add</span>
+            }
+            else
+            {
+              <span>Cancel Update</span>
+            }
+          </TelerikButton>
+        }
+      </ButtonsTemplate>
+    </GridPopupEditFormSettings>
+  </GridSettings>
+  <GridColumns>
+    <GridColumn Field="@nameof(NextOfKinDto.RelationshipId)" Title="Relationship">
+      <Template>
+        @{
+          var item = (NextOfKinDto)context;
+        }
+
+        @Lookups.Relationships.First(r => r.Value == item.RelationshipId).Text
+      </Template>
+    </GridColumn>
+    <GridColumn Field="@nameof(NextOfKinDto.TitleId)" Title="Title" Visible="@IsLargeScreen">
+      <Template>
+        @{
+          var item = (NextOfKinDto)context;
+        }
+
+        @Lookups.Titles.FirstOrDefault(r => r.Value == item.TitleId)?.Text
+      </Template>
+    </GridColumn>
+    <GridColumn Field="@nameof(NextOfKinDto.FirstName)" Title="First Name" Visible="@IsLargeScreen" />
+    <GridColumn Field="@nameof(NextOfKinDto.Surname)" Title="Surname" Visible="@IsLargeScreen" />
+    <GridColumn Field="@nameof(NextOfKinDto.Email)" Title="Email" />
+    <GridColumn Field="@nameof(NextOfKinDto.TelephoneNumber)" Title="Telephone" Visible="@IsLargeScreen" />
+    <GridColumn Field="@nameof(NextOfKinDto.MobileNumber)" Title="Mobile" Visible="@IsLargeScreen" />
+    <GridCommandColumn Width="110px">
+      @{
+        var item = (NextOfKinDto)context;
+      }
+
+      <TelerikSplitButton Icon="@SvgIcon.Pencil"
+                          OnClick="@(() => _dataManager.EditItemAsync(item))">
+        <SplitButtonContent>
+          Edit
+        </SplitButtonContent>
+        <SplitButtonItems>
+          <SplitButtonItem Icon="@SvgIcon.Trash"
+                           OnClick="@(() => _dataManager.DeleteItem(item))">
+            Delete
+          </SplitButtonItem>
+        </SplitButtonItems>
+      </TelerikSplitButton>
+    </GridCommandColumn>
+  </GridColumns>
+</TelerikGrid>

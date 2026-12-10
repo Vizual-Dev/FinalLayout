@@ -4,9 +4,9 @@
     min-height: 100dvh;
 }
 
-/* is this needed? */
 ::deep .page-content {
     flex: 1;
+    overflow: visible;
 }
 
     ::deep .page-content > .k-drawer-content {
@@ -17,30 +17,107 @@
         overflow: visible;
     }
 
-/*.page ::deep .k-drawer-push > .k-drawer {
-    position: sticky;
-    top: 0;
-    height: 100dvh;
-    align-self: flex-start;
+    ::deep .page-content.k-drawer-push > .k-drawer {
+        position: sticky;
+        top: 0;
+        height: 100dvh;
+        align-self: flex-start;
+    }
 
+    ::deep .page-content.k-drawer-overlay > .k-drawer {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        height: 100dvh;
+        z-index: 10001;
+    }
 
-.page ::deep .k-drawer-overlay > .k-drawer {
-    z-index: 10001;
+    ::deep .page-content.k-drawer-overlay > .k-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+    }
+
+    ::deep .page-content > .k-drawer > .k-drawer-wrapper {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+.drawer-nav {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
 }
-    }*/
 
-.k-drawer-items {
-    height: 100dvh;
-}
-
-    .k-drawer-items ul {
+    .drawer-nav ul {
         margin: 0;
         padding: 0;
-        flex-grow: 1;
-        flex-shrink: 1;
-        overflow-y: auto;
-        overflow-x: hidden;
+        list-style: none;
     }
+
+.drawer-nav-pinned {
+    flex: 0 0 auto;
+}
+
+.drawer-nav-scrollable-wrapper {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.drawer-nav-scrollable {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+}
+
+.drawer-scroll-indicator {
+    display: none;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kendo-border-radius-md);
+    background: transparent;
+    color: var(--kendo-color-subtle);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+    .drawer-scroll-indicator:hover {
+        background-color: var(--kendo-color-base-hover);
+        color: var(--kendo-color-on-base);
+    }
+
+::deep .page-content.k-drawer-mini:not(.k-drawer-expanded) .drawer-nav-scrollable {
+    scrollbar-width: none;
+}
+
+::deep .page-content.k-drawer-mini:not(.k-drawer-expanded) .drawer-nav-scrollable::-webkit-scrollbar {
+    display: none;
+}
+
+::deep .page-content.k-drawer-mini:not(.k-drawer-expanded) .drawer-scroll-indicator {
+    display: flex;
+}
+
+::deep .page-content.k-drawer-mini:not(.k-drawer-expanded) .drawer-nav-scrollable-wrapper[data-can-scroll-down="true"] .drawer-scroll-indicator {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
 
 .k-drawer-item {
     border-radius: var(--kendo-border-radius-lg);

@@ -1,6 +1,7 @@
 ﻿using FinalLayout.Navigation;
 using FinalLayout.State;
 using Microsoft.AspNetCore.Components;
+using Microsoft.JSInterop;
 using Telerik.Blazor.Components;
 
 namespace FinalLayout.Layout;
@@ -8,7 +9,8 @@ namespace FinalLayout.Layout;
 public partial class MainLayout(
     NavigationTree navigationTree,
     NavigationContext navigationContext,
-    NavigationManager navigationManager
+    NavigationManager navigationManager,
+    IJSRuntime jsRuntime
 ) : IAsyncDisposable
 {
     [CascadingParameter]
@@ -18,7 +20,12 @@ public partial class MainLayout(
     private ResponsiveState ResponsiveState { get; set; } = default!;
 
     private TelerikDrawer<NavNode> _drawer = default!;
-    private IReadOnlyList<IReadOnlyList<NavNode>> _sections = [];
+    private ElementReference _scrollWrapperRef;
+    private ElementReference _scrollableNavRef;
+    private string? _initializedScrollElementId;
+    private DrawerScrollInterop? _drawerScrollInterop;
+    private IReadOnlyList<NavNode> _topLevelPages = [];
+    private IReadOnlyList<IReadOnlyList<NavNode>> _groupSections = [];
     private IReadOnlyList<NavNode> _drawerItems = [];
 
     private bool DrawerMiniMode => ResponsiveState.IsSmallUp;
@@ -32,23 +39,16 @@ public partial class MainLayout(
 
     protected override void OnInitialized()
     {
-        var sections = new List<IReadOnlyList<NavNode>>();
-        var topLevelPages = navigationTree
+        _topLevelPages = navigationTree
             .Roots.Where(node => node.Kind != NavNodeKind.Group)
             .ToList();
 
-        if (topLevelPages.Count > 0)
-        {
-            sections.Add(topLevelPages);
-        }
+        _groupSections = navigationTree
+            .Roots.Where(node => node.Kind == NavNodeKind.Group && node.Children.Count > 0)
+            .Select(group => group.Children)
+            .ToList();
 
-        foreach (var group in navigationTree.Roots.Where(node => node.Kind == NavNodeKind.Group))
-        {
-            sections.Add(group.Children);
-        }
-
-        _sections = sections;
-        _drawerItems = [.. sections.SelectMany(section => section)];
+        _drawerItems = [.. _topLevelPages, .. _groupSections.SelectMany(section => section)];
 
         navigationContext.Changed += OnNavigationChanged;
     }
@@ -100,12 +100,39 @@ public partial class MainLayout(
         return current == item || current.Parent == item ? "k-selected" : string.Empty;
     }
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_groupSections.Count == 0 || string.IsNullOrEmpty(_scrollableNavRef.Id))
+        {
+            return;
+        }
+
+        if (_initializedScrollElementId != _scrollableNavRef.Id)
+        {
+            _initializedScrollElementId = _scrollableNavRef.Id;
+            _drawerScrollInterop ??= new DrawerScrollInterop(jsRuntime);
+            await _drawerScrollInterop.InitializeAsync(_scrollWrapperRef, _scrollableNavRef);
+        }
+    }
+
+    private async Task ScrollDrawerDownAsync()
+    {
+        if (_drawerScrollInterop is not null)
+        {
+            await _drawerScrollInterop.ScrollDownAsync();
+        }
+    }
+
     private string GetTooltipClass() =>
         ShellState.DrawerExpanded ? string.Empty : "tooltip-target-right";
 
-    public ValueTask DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         navigationContext.Changed -= OnNavigationChanged;
-        return ValueTask.CompletedTask;
+
+        if (_drawerScrollInterop is not null)
+        {
+            await _drawerScrollInterop.DisposeAsync();
+        }
     }
 }

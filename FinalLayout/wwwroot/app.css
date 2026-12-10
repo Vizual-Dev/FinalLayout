@@ -100,11 +100,6 @@ h1:focus {
     padding: 0;
 }
 
-.k-drawer-item:first-of-type:hover {
-    background-color: inherit;
-    color: inherit;
-}
-
 .k-breadcrumb.k-breadcrumb-sm .k-breadcrumb-root-link, .k-breadcrumb.k-breadcrumb-sm .k-breadcrumb-link {
     padding-block: 0;
     padding-top: var(--kendo-spacing-1);

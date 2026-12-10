@@ -123,6 +123,17 @@ h1:focus {
     z-index: 13000;
 }
 
+/* Workaround for Kendo Material theme ActionSheet clipping adaptive DatePicker calendar content.
+   https://github.com/telerik/kendo-themes/issues/5675 */
+.k-adaptive-actionsheet .k-actionsheet-content,
+.k-adaptive-actionsheet .k-actionsheet-footer {
+    width: min(100%, 480px);
+}
+
+.k-adaptive-actionsheet .k-actionsheet-content {
+    padding-inline: 0;
+}
+
 @media (max-width: 767.98px) {
     .k-window.responsive-edit-popup {
         position: fixed !important;

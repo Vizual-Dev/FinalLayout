@@ -6,6 +6,10 @@
              AutoComplete="off"
              Columns="@Columns"
              Size="@FormSize">
+  <FormValidation>
+    <DataAnnotationsValidator />
+    <TelerikValidationSummary />
+  </FormValidation>
   <FormItems>
     <FormGroup LabelText="Entry Point" Class="@EntryPointGroupClass">
       <FormItem Field="@nameof(Input.OrganisationStructureId)" Class="required-field">

@@ -4,6 +4,10 @@
              AutoComplete="off"
              Columns="@Columns"
              Size="@FormSize">
+  <FormValidation>
+    <DataAnnotationsValidator />
+    <TelerikValidationSummary />
+  </FormValidation>
   <FormItems>
     <FormGroup LabelText="Address" Class="@AddressGroupClass">
       <FormItem Field="@nameof(Input.AddressLine1)" LabelText="House Name" />

@@ -31,6 +31,10 @@
                        Size="@FormSize"
                        Columns="@Columns"
                        OnValidSubmit="@_dataManager.OnValidFormSubmitHandlerAsync">
+            <FormValidation>
+              <DataAnnotationsValidator />
+              <TelerikValidationSummary />
+            </FormValidation>
             <FormItems>
               <FormGroup LabelText="Details">
                 <FormItem Field="@nameof(_dataManager.GridEditItem.RelationshipId)" Class="required-field">

@@ -60,7 +60,7 @@ public partial class Onboard(NavigationTree navigationTree)
 
     public void OnStepChange(WizardStepChangeEventArgs args)
     {
-        //args.IsCancelled = !(AppState.FormRef?.IsValid() ?? true);
+        //args.IsCancelled = !(FormRef?.IsValid() ?? true);
     }
 
     private void OnWizardFinish() { }

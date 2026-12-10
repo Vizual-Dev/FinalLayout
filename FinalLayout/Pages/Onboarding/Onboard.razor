@@ -10,9 +10,14 @@
 <TelerikWizard StepperPosition="@ResponsiveState.StepperPosition"
                @bind-Value="@WizardStep">
   <WizardSteps>
-    <WizardStep Label="Who">
+    <WizardStep Label="@Localizer["Who"]">
       <Content>
         <WhoWizardStep Input="@_input" />
+      </Content>
+    </WizardStep>
+    <WizardStep Label="@Localizer["Contact Details"]">
+      <Content>
+        <ContactDetailsWizardStep Input="@_input" />
       </Content>
     </WizardStep>
   </WizardSteps>
@@ -28,7 +33,7 @@
                            Class="k-mr-2"
                            Size="@ThemeConstants.Button.Size.Medium"
                            OnClick="@( () => PreviousClick(currentStepIndex))">
-              Back
+              @Localizer["Back"]
             </TelerikButton>
 
             @if (currentStepIndex < 4)
@@ -37,7 +42,7 @@
                              ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
                              Size="@ThemeConstants.Button.Size.Medium"
                              OnClick="@( () => NextClick(currentStepIndex))">
-                Next
+                @Localizer["Next"]
               </TelerikButton>
             }
             else
@@ -46,7 +51,7 @@
                              ThemeColor="@ThemeConstants.Button.ThemeColor.Success"
                              Size="@ThemeConstants.Button.Size.Medium"
                              OnClick="@DoneClick">
-                Done
+                @Localizer["Done"]
               </TelerikButton>
             }
           </ToolBarTemplateItem>

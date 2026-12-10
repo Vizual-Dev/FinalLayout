@@ -1,0 +1,39 @@
+﻿@using FinalLayout.Components.Forms
+@inject Lookups Lookups
+
+<ScrollToTop />
+
+<TelerikForm Model="@Input"
+             AutoComplete="off"
+             Columns="@Columns"
+             Size="@FormSize"
+             @key="@Columns">
+  <FormItems>
+    <FormGroup LabelText="Address" Class="@AddressGroupClass">
+      <FormItem Field="@nameof(Input.AddressLine1)" LabelText="House Name" />
+      <FormItem Field="@nameof(Input.AddressLine2)" LabelText="Street" />
+      <FormItem Field="@nameof(Input.AddressLine3)" LabelText="Town" />
+      <FormItem Field="@nameof(Input.AddressLine4)" LabelText="District" />
+      <FormItem Field="@nameof(Input.AddressLine5)" LabelText="County" />
+      <FormItem Field="@nameof(Input.Postcode)" LabelText="Postcode" />
+    </FormGroup>
+
+    <FormGroup LabelText="Personal" Class="@PersonalGroupClass">
+      <FormItem Field="@nameof(Input.Email)" LabelText="Email" Class="required-field" />
+      <FormItem Field="@nameof(Input.TelephoneNumber)" LabelText="Telephone" />
+      <FormItem Field="@nameof(Input.MobileNumber)" LabelText="Mobile" />
+    </FormGroup>
+
+    <FormGroup LabelText="Work" Class="@WorkGroupClass">
+      <FormItem Field="@nameof(Input.WorkEmail)" LabelText="Email" />
+      <FormItem Field="@nameof(Input.WorkTelephoneNumber)" LabelText="Telephone" />
+      <FormItem Field="@nameof(Input.WorkMobileNumber)" LabelText="Mobile" />
+    </FormGroup>
+  </FormItems>
+  <FormItemsTemplate Context="formContext">
+    <VizualFormItemsTemplate FormContext="@formContext"
+                             FormColumns="@Columns"
+                             GroupColumns="@GroupColumns" />
+  </FormItemsTemplate>
+  <FormButtons />
+</TelerikForm>

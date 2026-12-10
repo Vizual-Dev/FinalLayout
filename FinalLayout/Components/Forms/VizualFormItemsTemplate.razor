@@ -1,26 +1,56 @@
-﻿@{
+﻿@if (UseColumnStacks)
+{
+  <div class="vizual-form-columns" data-columns="@FormColumns">
+    @for (var columnIndex = 0; columnIndex < ColumnStacks.Count; columnIndex++)
+    {
+      var columnItems = ColumnStacks[columnIndex];
+
+      <div class="vizual-form-column" data-column="@(columnIndex + 1)" @key="columnIndex">
+        @foreach (IFormItemBase item in columnItems)
+        {
+          @RenderFormItem(item, addTopMargin: false)
+        }
+      </div>
+    }
+  </div>
+}
+else
+{
   var formGroupIndex = 0;
 
   foreach (IFormItemBase item in FormContext.Items)
   {
-    if (item is IFormGroup) // only if using FormGroups
+    var isGroup = item is IFormGroup;
+    var addTopMargin = isGroup && FormColumns == 1 && formGroupIndex > 0;
+
+    @RenderFormItem(item, addTopMargin)
+
+    if (isGroup)
     {
-      var groupItem = (IFormGroup)item;
-      var outerCssClass = FormColumns == 1 && formGroupIndex > 0 ? "well k-mt-4" : "well";
+      formGroupIndex += 1;
+    }
+  }
+}
+
+@code {
+  private RenderFragment RenderFormItem(IFormItemBase item, bool addTopMargin) => __builder =>
+  {
+    if (item is IFormGroup groupItem)
+    {
+      var outerCssClass = addTopMargin ? "well k-mt-4" : "well";
 
       <div class="@($"{outerCssClass} {groupItem.Class}")" @key="groupItem">
         <TelerikFormGroupRenderer Group="@groupItem">
           <Template Context="groupContext">
-            <div class="@($"form-group-items k-grid-cols-{groupItem.Columns}")">
-              <VizualFormGroupItemsTemplate Items="@groupContext.Items" />
-            </div>
+            @foreach (IFormItem singleItem in groupContext.Items)
+            {
+              <div class="form-item-wrapper" @key="singleItem">
+                <TelerikFormItemRenderer Item="@singleItem" />
+              </div>
+            }
           </Template>
-                  
         </TelerikFormGroupRenderer>
       </div>
-
-                
-      formGroupIndex += 1;
     }
     else
     {
@@ -28,5 +58,5 @@
         <TelerikFormItemRenderer Item="@(item as IFormItem)" />
       </div>
     }
-  }
+  };
 }

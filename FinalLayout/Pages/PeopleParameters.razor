@@ -1,8 +1,104 @@
 ﻿@attribute [Microsoft.AspNetCore.Components.Route(Routes.PeopleParameters)]
 @inject IStringLocalizer<PeopleParameters> Localizer
+@inject Lookups Lookups
 
 <PageTitle>@Localizer[_node.Text] | Captureit</PageTitle>
 
 <SectionContent SectionName="BlazorSections.Header">
   <Header Text="@_node.Text" Description="@_node.Description" />
 </SectionContent>
+
+<TelerikTabStrip>
+  <TabStripTab Id="titles" Title="Titles">
+    <Content>
+      <TelerikButton Icon="@SvgIcon.Plus"
+                     ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
+                     Class="k-mb-2">
+        Add Title
+      </TelerikButton>
+      <TelerikGrid Data="Lookups.Titles">
+        <GridColumns>
+          <GridColumn Field="Text" />
+          <GridCommandColumn Width="150px">
+            <TelerikSplitButton Icon="@SvgIcon.Search">
+              <SplitButtonContent>@Localizer["View"]</SplitButtonContent>
+              <SplitButtonItems>
+                <SplitButtonItem Icon="@SvgIcon.Pencil">@Localizer["Edit"]</SplitButtonItem>
+                <SplitButtonItem Icon="@SvgIcon.Trash">@Localizer["Delete"]</SplitButtonItem>
+              </SplitButtonItems>
+            </TelerikSplitButton>
+          </GridCommandColumn>
+        </GridColumns>
+      </TelerikGrid>
+    </Content>
+  </TabStripTab>
+  <TabStripTab Id="sexes" Title="Sexes">
+    <Content>
+      <TelerikButton Icon="@SvgIcon.Plus"
+                     ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
+                     Class="k-mb-2">
+        Add Sex
+      </TelerikButton>
+      <TelerikGrid Data="Lookups.Sexes">
+        <GridColumns>
+          <GridColumn Field="Text" />
+          <GridCommandColumn Width="150px">
+            <TelerikSplitButton Icon="@SvgIcon.Search">
+              <SplitButtonContent>@Localizer["View"]</SplitButtonContent>
+              <SplitButtonItems>
+                <SplitButtonItem Icon="@SvgIcon.Pencil">@Localizer["Edit"]</SplitButtonItem>
+                <SplitButtonItem Icon="@SvgIcon.Trash">@Localizer["Delete"]</SplitButtonItem>
+              </SplitButtonItems>
+            </TelerikSplitButton>
+          </GridCommandColumn>
+        </GridColumns>
+      </TelerikGrid>
+    </Content>
+  </TabStripTab>
+  <TabStripTab Id="genders" Title="Genders">
+    <Content>
+      <TelerikButton Icon="@SvgIcon.Plus"
+                     ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
+                     Class="k-mb-2">
+        Add Gender
+      </TelerikButton>
+      <TelerikGrid Data="Lookups.Genders">
+        <GridColumns>
+          <GridColumn Field="Text" />
+          <GridCommandColumn Width="150px">
+            <TelerikSplitButton Icon="@SvgIcon.Search">
+              <SplitButtonContent>@Localizer["View"]</SplitButtonContent>
+              <SplitButtonItems>
+                <SplitButtonItem Icon="@SvgIcon.Pencil">@Localizer["Edit"]</SplitButtonItem>
+                <SplitButtonItem Icon="@SvgIcon.Trash">@Localizer["Delete"]</SplitButtonItem>
+              </SplitButtonItems>
+            </TelerikSplitButton>
+          </GridCommandColumn>
+        </GridColumns>
+      </TelerikGrid>
+    </Content>
+  </TabStripTab>
+  <TabStripTab Id="pronouns" Title="Pronouns">
+    <Content>
+      <TelerikButton Icon="@SvgIcon.Plus"
+                     ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
+                     Class="k-mb-2">
+        Add Pronoun
+      </TelerikButton>
+      <TelerikGrid Data="Lookups.Pronouns">
+        <GridColumns>
+          <GridColumn Field="Text" />
+          <GridCommandColumn Width="150px">
+            <TelerikSplitButton Icon="@SvgIcon.Search">
+              <SplitButtonContent>@Localizer["View"]</SplitButtonContent>
+              <SplitButtonItems>
+                <SplitButtonItem Icon="@SvgIcon.Pencil">@Localizer["Edit"]</SplitButtonItem>
+                <SplitButtonItem Icon="@SvgIcon.Trash">@Localizer["Delete"]</SplitButtonItem>
+              </SplitButtonItems>
+            </TelerikSplitButton>
+          </GridCommandColumn>
+        </GridColumns>
+      </TelerikGrid>
+    </Content>
+  </TabStripTab>
+</TelerikTabStrip>

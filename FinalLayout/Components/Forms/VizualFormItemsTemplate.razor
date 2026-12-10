@@ -1,0 +1,32 @@
+﻿@{
+  var formGroupIndex = 0;
+
+  foreach (IFormItemBase item in FormContext.Items)
+  {
+    if (item is IFormGroup) // only if using FormGroups
+    {
+      var groupItem = (IFormGroup)item;
+      var outerCssClass = FormColumns == 1 && formGroupIndex > 0 ? "well k-mt-4 HERE1" : "well HERE2";
+
+      <div class="@($"{outerCssClass} {groupItem.Class}")" @key="groupItem">
+        <TelerikFormGroupRenderer Group="@groupItem">
+          <Template Context="groupContext">
+            <div class="@($"form-group-items k-grid-cols-{groupItem.Columns}")">
+              <VizualFormGroupItemsTemplate Items="@groupContext.Items" />
+            </div>
+          </Template>
+                  
+        </TelerikFormGroupRenderer>
+      </div>
+
+                
+      formGroupIndex += 1;
+    }
+    else
+    {
+      <div class="form-item-wrapper" @key="item">
+        <TelerikFormItemRenderer Item="@(item as IFormItem)" />
+      </div>
+    }
+  }
+}

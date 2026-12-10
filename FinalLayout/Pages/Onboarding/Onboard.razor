@@ -6,3 +6,13 @@
 <SectionContent SectionName="Header">
   <Header Text="@_node.Text" Description="@_node.Description" />
 </SectionContent>
+
+<TelerikWizard StepperPosition="@ResponsiveState.StepperPosition">
+  <WizardSteps>
+    <WizardStep Label="Who">
+      <Content>
+        <WhoWizardStep Input="@_input" />
+      </Content>
+    </WizardStep>
+  </WizardSteps>
+</TelerikWizard>

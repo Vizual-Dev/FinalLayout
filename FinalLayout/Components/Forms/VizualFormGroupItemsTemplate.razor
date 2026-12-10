@@ -1,0 +1,19 @@
+﻿@foreach (IFormItemBase item in Items)
+{
+  if (item is IFormGroup groupItem)
+  {
+    <TelerikFormGroupRenderer @key="groupItem" Group="@groupItem">
+      <Template Context="groupContext">
+        <div class="@($"form-group-items k-grid-cols-{groupItem.Columns} !k-mt-0 HERE3")">
+          <VizualFormGroupItemsTemplate Items="@groupContext.Items" />
+        </div>
+      </Template>
+    </TelerikFormGroupRenderer>
+  }
+  else if (item is IFormItem formItem)
+  {
+    <div class="form-item-wrapper" @key="formItem">
+      <TelerikFormItemRenderer Item="@formItem" />
+    </div>
+  }
+}

@@ -1,6 +1,6 @@
 ﻿namespace FinalLayout.State;
 
-internal class ShellState : ObservableState
+public class ShellState : ObservableState
 {
     public bool DrawerExpanded
     {

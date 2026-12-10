@@ -25,8 +25,8 @@ public static class AppNavigation
                                     "My People",
                                     Routes.MyPeople,
                                     SvgIcon.Users,
-                                    "Manage employee records.",
-                                    [new NavAction("Onboard", Routes.Onboard, SvgIcon.Plus)]
+                                    "Manage employee records."
+                                //[new NavAction("Onboard", Routes.Onboard, SvgIcon.Plus)]
                                 )
                                 .Page(
                                     NavKeys.People.Onboard,
@@ -42,8 +42,8 @@ public static class AppNavigation
                                     SvgIcon.Gear,
                                     "Manage titles, sexes, genders and pronouns."
                                 ),
-                        "Use the options below to manage people",
-                        [new NavAction("Onboard", Routes.Onboard, SvgIcon.Plus)]
+                        "Use the options below to manage people"
+                    //[new NavAction("Onboard", Routes.Onboard, SvgIcon.Plus)]
                     )
                     .Page(
                         NavKeys.People.OrganisationStructure,

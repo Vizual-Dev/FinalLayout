@@ -22,6 +22,7 @@ builder.Services.AddObservableState<ResponsiveState>();
 builder.Services.AddSingleton<ThemeService>();
 builder.Services.AddSingleton(AppNavigation.Build());
 builder.Services.AddScoped<NavigationContext>();
+builder.Services.AddSingleton<Lookups>();
 
 builder.Services.AddLocalization();
 

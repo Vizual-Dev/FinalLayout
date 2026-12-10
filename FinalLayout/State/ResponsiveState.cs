@@ -1,6 +1,8 @@
-﻿namespace FinalLayout.State;
+﻿using Telerik.Blazor;
 
-internal class ResponsiveState : ObservableState
+namespace FinalLayout.State;
+
+public class ResponsiveState : ObservableState
 {
     public bool IsSmallUp
     {
@@ -43,4 +45,10 @@ internal class ResponsiveState : ObservableState
     public bool IsExtraLarge => IsExtraLargeUp && !IsExtraExtraLargeUp;
 
     public bool IsExtraExtraLarge => IsExtraExtraLargeUp;
+
+    public string FormSize =>
+        IsLargeUp ? ThemeConstants.Form.Size.Small : ThemeConstants.Form.Size.Medium;
+
+    public WizardStepperPosition StepperPosition =>
+        IsLargeUp ? WizardStepperPosition.Left : WizardStepperPosition.Top;
 }

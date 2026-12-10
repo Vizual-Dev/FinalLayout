@@ -70,6 +70,36 @@ h1:focus {
         content: var(--blazor-load-percentage-text, "Loading");
     }
 
+
+.required-field .k-form-label::after {
+    content: " *";
+    color: var(--kendo-color-error);
+    font-weight: 600;
+    margin-left: var(--kendo-spacing-1);
+}
+
+.form-group-items {
+    display: grid;
+    grid-column: 1 / -1;
+    column-gap: inherit;
+}
+
+.k-form-fieldset{
+    margin-top: 0!important;
+}
+
+.k-wizard .k-wizard-step {
+    padding: 0;
+}
+
+.well {
+    border: 1px solid var(--kendo-color-border);
+    border-radius: var(--kendo-border-radius-lg);
+    background-color: var(--kendo-color-base);
+    color: var(--kendo-color-on-base);
+    padding: var(--kendo-spacing-4);
+}
+
 .k-drawer-content {
     padding: 0;
 }
@@ -87,4 +117,17 @@ h1:focus {
 .large-icon .k-svg-icon {
     --kendo-icon-size: 24px;
     --kendo-icon-size-md: 24px;
+}
+
+@media (pointer: coarse) {
+    html, body {
+        touch-action: manipulation;
+    }
+
+    input,
+    select,
+    textarea,
+    .k-input-inner {
+        font-size: 16px;
+    }
 }

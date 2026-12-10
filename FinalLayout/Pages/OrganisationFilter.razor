@@ -1,0 +1,28 @@
+﻿@inject Lookups Lookups
+
+<div class="main-container">
+  <div class="filter-col">
+    @if (IsLargeScreen)
+    {
+      <TelerikTreeView Data="@FlatData" @bind-ExpandedItems="@ExpandedItems" />
+    }
+    else
+    {
+      <label for="organisationStructureId" class="k-label k-form-label">Entry Point</label>
+
+      <div class="k-form-field-wrap">
+        <TelerikComboBox Id="organisationStructureId"
+                         TItem="TextAndValue<int>"
+                         TValue="int"
+                         Data="@Lookups.EntryPoints"
+                         AdaptiveMode="AdaptiveMode.Auto"
+                         Width="100%"
+                         Size="@ResponsiveState.FormSize" />
+
+      </div>
+    }
+  </div>
+  <div class="body-col">
+    @ChildContent
+  </div>
+</div>

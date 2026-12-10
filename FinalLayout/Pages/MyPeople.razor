@@ -6,3 +6,25 @@
 <SectionContent SectionName="BlazorSections.Header">
   <Header Text="@_node.Text" Description="@_node.Description" />
 </SectionContent>
+
+<OrganisationFilter>
+  <TelerikButton ButtonType="ButtonType.Button"
+                 Icon="@SvgIcon.Plus"
+                 Class="k-mb-2"
+                 ThemeColor="@ThemeConstants.Button.ThemeColor.Primary"
+                 OnClick="@OnClickOnboard">
+    Onboard new person
+  </TelerikButton>  
+
+  <TelerikGrid Data="@GridData"
+               FilterMode="@GridFilterMode.FilterRow"
+               Pageable="true"
+               Sortable="true">
+    <GridColumns>
+      <GridColumn Field="@nameof(PersonListItem.Id)" Visible="@IsLargeScreen" />
+      <GridColumn Field="@nameof(PersonListItem.FirstName)" Title="First Name" />
+      <GridColumn Field="@nameof(PersonListItem.Surname)" Title="Surname" />
+      <GridColumn Field="@nameof(PersonListItem.Email)" Title="Email" Visible="@IsLargeScreen" />
+    </GridColumns>
+  </TelerikGrid>
+</OrganisationFilter>

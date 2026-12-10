@@ -37,4 +37,6 @@ public static class Routes
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
         return $"/hub/{Uri.EscapeDataString(key)}";
     }
+
+    public static string AppRelative(string path) => path.TrimStart('/');
 }

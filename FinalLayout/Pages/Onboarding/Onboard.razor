@@ -8,7 +8,8 @@
 </SectionContent>
 
 <TelerikWizard StepperPosition="@ResponsiveState.StepperPosition"
-               @bind-Value="@WizardStep">
+               @bind-Value="@WizardStep"
+               OnFinish="@OnWizardFinish">
   <WizardSteps>
     <WizardStep Label="@Localizer["Who"]">
       <Content>
@@ -28,6 +29,13 @@
     <WizardStep Label="@Localizer["Next Of Kin"]">
       <Content>
         <NextOfKinWizardStep Input="@_input" />
+      </Content>
+    </WizardStep>
+    <WizardStep Label="@Localizer["Review"]">
+      <Content>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed nec nisi mollis, lacinia mauris eu, cursus sapien. Nam vel ante libero. Donec non lorem fringilla, blandit neque eget, malesuada urna. Nulla facilisi. Aliquam et iaculis est, ac varius diam. Etiam eu consequat diam. Cras nec venenatis dui, non aliquam libero. Praesent quis ligula a lacus efficitur vulputate. Suspendisse vel tortor quis eros vehicula fringilla. Praesent sed nibh massa.</p>
+        <p>Quisque aliquet ut eros sit amet auctor. Donec tincidunt nibh nec ex elementum, non volutpat eros tincidunt. Donec sit amet nunc eu enim dapibus tincidunt in non neque. Maecenas consequat quis dolor et imperdiet. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Phasellus venenatis vel nunc nec fringilla. Nullam rhoncus a ante nec pharetra. Ut pretium nibh sit amet mattis ultricies.</p>
+        <p>Nullam ullamcorper eget ligula in dignissim. Phasellus dolor ipsum, laoreet in dictum malesuada, pretium sagittis libero. Fusce magna ligula, faucibus id pellentesque in, semper sed diam. Nunc interdum lectus ut massa malesuada faucibus. Proin vehicula mi id urna fermentum vehicula. Nulla massa ipsum, fringilla sed lacus eget, facilisis pharetra augue. Fusce id urna sed arcu sodales pellentesque sed nec arcu. Vivamus varius faucibus euismod. Nam fermentum at nibh eu faucibus. Maecenas magna libero, lobortis et malesuada interdum, elementum eget mauris. Donec vulputate hendrerit lacinia.</p>
       </Content>
     </WizardStep>
   </WizardSteps>

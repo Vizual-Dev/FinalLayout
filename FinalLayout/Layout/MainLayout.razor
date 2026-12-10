@@ -123,9 +123,16 @@ else
     </Template>
     <DrawerContent>
       @* <ThemeSelector /> *@
-      <SectionOutlet SectionName="Header" />
+      <div class="sticky-header">
+        <SectionOutlet SectionName="BlazorSections.Header" />
+      </div>
+      
       <div class="drawer-contents">
         @Body
+      </div>
+
+      <div class="sticky-footer">
+        <SectionOutlet SectionName="BlazorSections.WizardButtons" />
       </div>
     </DrawerContent>
   </TelerikDrawer>

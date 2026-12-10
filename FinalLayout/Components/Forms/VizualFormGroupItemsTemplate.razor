@@ -4,7 +4,7 @@
   {
     <TelerikFormGroupRenderer @key="groupItem" Group="@groupItem">
       <Template Context="groupContext">
-        <div class="@($"form-group-items k-grid-cols-{groupItem.Columns} !k-mt-0 HERE3")">
+        <div class="@($"form-group-items k-grid-cols-{groupItem.Columns} !k-mt-0")">
           <VizualFormGroupItemsTemplate Items="@groupContext.Items" />
         </div>
       </Template>

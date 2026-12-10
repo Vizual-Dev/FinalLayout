@@ -88,10 +88,6 @@ h1:focus {
     margin-top: 0!important;
 }
 
-.k-wizard .k-wizard-step {
-    padding: 0;
-}
-
 .well {
     border: 1px solid var(--kendo-color-border);
     border-radius: var(--kendo-border-radius-lg);
@@ -117,6 +113,16 @@ h1:focus {
 .large-icon .k-svg-icon {
     --kendo-icon-size: 24px;
     --kendo-icon-size-md: 24px;
+}
+
+/* Align wizard content with stepper */
+.k-wizard .k-wizard-step {
+    padding: 0;
+}
+
+/* show in front of sidebar overlay */
+.k-actionsheet-container {
+    z-index: 13000;
 }
 
 @media (pointer: coarse) {

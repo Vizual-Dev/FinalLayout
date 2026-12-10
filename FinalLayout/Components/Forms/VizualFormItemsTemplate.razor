@@ -6,7 +6,7 @@
     if (item is IFormGroup) // only if using FormGroups
     {
       var groupItem = (IFormGroup)item;
-      var outerCssClass = FormColumns == 1 && formGroupIndex > 0 ? "well k-mt-4 HERE1" : "well HERE2";
+      var outerCssClass = FormColumns == 1 && formGroupIndex > 0 ? "well k-mt-4" : "well";
 
       <div class="@($"{outerCssClass} {groupItem.Class}")" @key="groupItem">
         <TelerikFormGroupRenderer Group="@groupItem">

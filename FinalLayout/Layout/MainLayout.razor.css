@@ -1,3 +1,34 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+}
+
+/* is this needed? */
+::deep .page-content {
+    flex: 1;
+}
+
+    ::deep .page-content > .k-drawer-content {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        min-width: 0;
+        overflow: visible;
+    }
+
+/*.page ::deep .k-drawer-push > .k-drawer {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    align-self: flex-start;
+
+
+.page ::deep .k-drawer-overlay > .k-drawer {
+    z-index: 10001;
+}
+    }*/
+
 .k-drawer-items {
     height: 100dvh;
 }
@@ -10,11 +41,6 @@
         overflow-y: auto;
         overflow-x: hidden;
     }
-
-.drawer-contents {
-    padding-block: var(--kendo-spacing-3);
-    padding-inline: var(--kendo-spacing-3);
-}
 
 .k-drawer-item {
     border-radius: var(--kendo-border-radius-lg);
@@ -35,3 +61,24 @@
     margin-top: var(--kendo-spacing-0\.5);
     margin-bottom: var(--kendo-spacing-4);
 }
+
+.drawer-contents {
+    flex: 1;
+    padding-block: var(--kendo-spacing-3);
+    padding-inline: var(--kendo-spacing-3);
+}
+
+::deep .sticky-header {
+    background-color: var(--kendo-color-surface);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/*::deep .sticky-footer {
+    background-color: var(--kendo-color-surface);
+    position: sticky;
+    bottom: 0;
+    z-index: 100;
+}
+*/

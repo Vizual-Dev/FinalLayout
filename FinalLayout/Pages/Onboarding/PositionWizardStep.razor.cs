@@ -19,6 +19,26 @@ public partial class PositionWizardStep
         [DatesGroupClass] = 2,
     };
 
+    private static readonly IReadOnlySet<string> HiddenPositionGroup = new HashSet<string>(
+        StringComparer.Ordinal
+    )
+    {
+        PositionGroupClass,
+    };
+
+    private static readonly IReadOnlySet<string> HiddenAgencyField = new HashSet<string>(
+        StringComparer.Ordinal
+    )
+    {
+        nameof(OnboardPersonCommand.AgencyId),
+    };
+
+    private IReadOnlySet<string>? HiddenGroups =>
+        Input.OrganisationStructureId == 0 ? HiddenPositionGroup : null;
+
+    private IReadOnlySet<string>? HiddenFields =>
+        Input.PositionTypeId >= 3 ? HiddenAgencyField : null;
+
     [EditorRequired, Parameter]
     public OnboardPersonCommand Input { get; set; }
 

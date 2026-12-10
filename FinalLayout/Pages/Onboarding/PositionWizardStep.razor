@@ -26,96 +26,90 @@
       </FormItem>
     </FormGroup>
 
-    @if (Input.OrganisationStructureId != 0)
-    {
-      <FormGroup LabelText="Position Details" Class="@PositionGroupClass">
-        <FormItem Field="@nameof(Input.PositionTypeId)" Class="required-field">
-          <Template>
-            <label for="positionTypeId" class="k-label k-form-label">Type</label>
+    <FormGroup LabelText="Position Details" Class="@PositionGroupClass">
+      <FormItem Field="@nameof(Input.PositionTypeId)" Class="required-field">
+        <Template>
+          <label for="positionTypeId" class="k-label k-form-label">Type</label>
 
-            <div class="k-form-field-wrap">
-              <TelerikDropDownList Id="positionTypeId"
-                                   Data="@Lookups.PositionTypes"
-                                   AdaptiveMode="AdaptiveMode.Auto"
-                                   @bind-Value="@Input.PositionTypeId"
-                                   Width="100%"
-                                   Size="@FormSize" />
-
-              <TelerikValidationMessage For="@(() => Input.PositionTypeId)" />
-            </div>
-          </Template>
-        </FormItem>
-
-        <FormItem Field="@nameof(Input.AgencyId)" Class="required-field">
-          <Template>
-            @if (Input.PositionTypeId < 3)
-            {
-              <label for="agencyId" class="k-label k-form-label">Agency</label>
-
-              <div class="k-form-field-wrap">
-                <TelerikDropDownList Id="agencyId"
-                                     Data="@Lookups.Agencies"
-                                     AdaptiveMode="AdaptiveMode.Auto"
-                                     @bind-Value="@Input.AgencyId"
-                                     Width="100%"
-                                     Size="@FormSize" />
-
-                <TelerikValidationMessage For="@(() => Input.AgencyId)" />
-              </div>
-            }
-          </Template>
-        </FormItem>
-
-        <FormItem Field="@nameof(Input.PositionId)" Class="required-field">
-          <Template>
-            <label for="positionId" class="k-label k-form-label">Position</label>
-
-            <div class="k-form-field-wrap">
-              <TelerikDropDownList Id="positionId"
-                                   Data="@Lookups.Positions"
-                                   AdaptiveMode="AdaptiveMode.Auto"
-                                   @bind-Value="@Input.PositionId"
-                                   Width="100%"
-                                   Size="@FormSize" />
-
-              <TelerikValidationMessage For="@(() => Input.PositionId)" />
-            </div>
-          </Template>
-        </FormItem>
-
-        <FormItem Field="@nameof(Input.ReportsToPositionId)">
-          <Template>
-            <label for="reportsToPositionId" class="k-label k-form-label">Reports To</label>
-
-            <div class="k-form-field-wrap">
-              <TelerikComboBox Id="reportsToPositionId"
-                               Data="@Lookups.Positions"
-                               AdaptiveMode="AdaptiveMode.Auto"
-                               @bind-Value="@Input.ReportsToPositionId"
-                               Width="100%"
-                               Size="@FormSize" />
-
-              <TelerikValidationMessage For="@(() => Input.ReportsToPositionId)" />
-            </div>
-          </Template>
-        </FormItem>
-
-        <FormItem Field="@nameof(Input.PayrollId)">
-          <Template>
-            <label for="payrollId" class="k-label k-form-label">Payroll</label>
-
-            <div class="k-form-field-wrap">
-              <TelerikRadioGroup Id="payrollId"
-                                 Data="@Lookups.PayrollTypes"
-                                 @bind-Value="@Input.PayrollId"
+          <div class="k-form-field-wrap">
+            <TelerikDropDownList Id="positionTypeId"
+                                 Data="@Lookups.PositionTypes"
+                                 AdaptiveMode="AdaptiveMode.Auto"
+                                 @bind-Value="@Input.PositionTypeId"
+                                 Width="100%"
                                  Size="@FormSize" />
 
-              <TelerikValidationMessage For="@(() => Input.PayrollId)" />
-            </div>
-          </Template>
-        </FormItem>
-      </FormGroup>
-    }
+            <TelerikValidationMessage For="@(() => Input.PositionTypeId)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.AgencyId)" Class="required-field">
+        <Template>
+          <label for="agencyId" class="k-label k-form-label">Agency</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDropDownList Id="agencyId"
+                                 Data="@Lookups.Agencies"
+                                 AdaptiveMode="AdaptiveMode.Auto"
+                                 @bind-Value="@Input.AgencyId"
+                                 Width="100%"
+                                 Size="@FormSize" />
+
+            <TelerikValidationMessage For="@(() => Input.AgencyId)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.PositionId)" Class="required-field">
+        <Template>
+          <label for="positionId" class="k-label k-form-label">Position</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDropDownList Id="positionId"
+                                 Data="@Lookups.Positions"
+                                 AdaptiveMode="AdaptiveMode.Auto"
+                                 @bind-Value="@Input.PositionId"
+                                 Width="100%"
+                                 Size="@FormSize" />
+
+            <TelerikValidationMessage For="@(() => Input.PositionId)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.ReportsToPositionId)">
+        <Template>
+          <label for="reportsToPositionId" class="k-label k-form-label">Reports To</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikComboBox Id="reportsToPositionId"
+                             Data="@Lookups.Positions"
+                             AdaptiveMode="AdaptiveMode.Auto"
+                             @bind-Value="@Input.ReportsToPositionId"
+                             Width="100%"
+                             Size="@FormSize" />
+
+            <TelerikValidationMessage For="@(() => Input.ReportsToPositionId)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.PayrollId)">
+        <Template>
+          <label for="payrollId" class="k-label k-form-label">Payroll</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikRadioGroup Id="payrollId"
+                               Data="@Lookups.PayrollTypes"
+                               @bind-Value="@Input.PayrollId"
+                               Size="@FormSize" />
+
+            <TelerikValidationMessage For="@(() => Input.PayrollId)" />
+          </div>
+        </Template>
+      </FormItem>
+    </FormGroup>
 
     <FormGroup LabelText="Dates" Class="@DatesGroupClass">
       <FormItem Field="@nameof(Input.PositionStartDate)" Class="required-field">
@@ -237,7 +231,9 @@
   <FormItemsTemplate Context="formContext">
     <VizualFormItemsTemplate FormContext="@formContext"
                              FormColumns="@Columns"
-                             GroupColumns="@GroupColumns" />
+                             GroupColumns="@GroupColumns"
+                             HiddenGroups="@HiddenGroups"
+                             HiddenFields="@HiddenFields" />
   </FormItemsTemplate>
   <FormButtons />
 </TelerikForm>

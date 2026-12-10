@@ -6,6 +6,7 @@ namespace FinalLayout.Components.Forms;
 public partial class VizualFormItemsTemplate
 {
     private List<List<IFormItemBase>> _columnStacks = [];
+    private IReadOnlyList<IFormItemBase> _visibleItems = [];
 
     [EditorRequired, Parameter]
     public FormItemsTemplateContext FormContext { get; set; } = default!;
@@ -16,20 +17,38 @@ public partial class VizualFormItemsTemplate
     [Parameter]
     public IReadOnlyDictionary<string, int>? GroupColumns { get; set; }
 
+    [Parameter]
+    public IReadOnlySet<string>? HiddenGroups { get; set; }
+
+    [Parameter]
+    public IReadOnlySet<string>? HiddenFields { get; set; }
+
     private bool UseColumnStacks => GroupColumns is { Count: > 0 } && FormColumns > 1;
 
     private IReadOnlyList<IReadOnlyList<IFormItemBase>> ColumnStacks => _columnStacks;
 
+    private IReadOnlyList<IFormItemBase> VisibleItems => _visibleItems;
+
     protected override void OnParametersSet()
     {
         _columnStacks = [];
+        _visibleItems = [];
 
-        if (GroupColumns is not { Count: > 0 })
+        if (HiddenGroups is { Count: > 0 })
         {
-            return;
+            ValidateTokens(HiddenGroups, nameof(HiddenGroups));
         }
 
-        ValidateGroupColumns(GroupColumns, FormColumns);
+        if (HiddenFields is { Count: > 0 })
+        {
+            ValidateFieldNames(HiddenFields);
+        }
+
+        var hasGroupColumns = GroupColumns is { Count: > 0 };
+        if (hasGroupColumns)
+        {
+            ValidateGroupColumns(GroupColumns!, FormColumns);
+        }
 
         var items = FormContext?.Items;
         if (items is null)
@@ -37,7 +56,7 @@ public partial class VizualFormItemsTemplate
             return;
         }
 
-        if (FormColumns > 1)
+        if (UseColumnStacks)
         {
             _columnStacks = new List<List<IFormItemBase>>(FormColumns);
             for (var i = 0; i < FormColumns; i++)
@@ -46,13 +65,82 @@ public partial class VizualFormItemsTemplate
             }
         }
 
+        var visibleItems = new List<IFormItemBase>(items.Count);
+
         foreach (IFormItemBase item in items)
         {
-            var targetColumn = ResolveColumn(item, GroupColumns);
+            var targetColumn = hasGroupColumns ? ResolveColumn(item, GroupColumns!) : 1;
 
-            if (FormColumns > 1)
+            if (!IsItemVisible(item))
+            {
+                continue;
+            }
+
+            visibleItems.Add(item);
+
+            if (UseColumnStacks)
             {
                 _columnStacks[targetColumn - 1].Add(item);
+            }
+        }
+
+        _visibleItems = visibleItems;
+    }
+
+    private bool IsItemVisible(IFormItemBase item) =>
+        item switch
+        {
+            IFormGroup group => !IsGroupHidden(group),
+            IFormItem formItem => IsFieldVisible(formItem),
+            _ => true,
+        };
+
+    private bool IsGroupHidden(IFormGroup group)
+    {
+        if (HiddenGroups is not { Count: > 0 } || string.IsNullOrWhiteSpace(group.Class))
+        {
+            return false;
+        }
+
+        var tokens = group.Class.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        foreach (var token in tokens)
+        {
+            if (HiddenGroups.Contains(token))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsFieldVisible(IFormItem item) =>
+        HiddenFields is not { Count: > 0 }
+        || string.IsNullOrEmpty(item.Field)
+        || !HiddenFields.Contains(item.Field);
+
+    private static void ValidateTokens(IEnumerable<string> tokens, string parameterName)
+    {
+        foreach (var token in tokens)
+        {
+            if (string.IsNullOrWhiteSpace(token) || token.Any(char.IsWhiteSpace))
+            {
+                throw new InvalidOperationException(
+                    $"Invalid CSS class token '{token}' in {parameterName}. Tokens must be non-empty single CSS class names."
+                );
+            }
+        }
+    }
+
+    private static void ValidateFieldNames(IEnumerable<string> fieldNames)
+    {
+        foreach (var fieldName in fieldNames)
+        {
+            if (string.IsNullOrWhiteSpace(fieldName))
+            {
+                throw new InvalidOperationException(
+                    $"Invalid field name '{fieldName}' in {nameof(HiddenFields)}. Field names must be non-empty."
+                );
             }
         }
     }
@@ -62,15 +150,10 @@ public partial class VizualFormItemsTemplate
         int formColumns
     )
     {
+        ValidateTokens(groupColumns.Keys, nameof(GroupColumns));
+
         foreach (var (token, column) in groupColumns)
         {
-            if (string.IsNullOrWhiteSpace(token) || token.Any(char.IsWhiteSpace))
-            {
-                throw new InvalidOperationException(
-                    $"Invalid CSS class token '{token}' in {nameof(GroupColumns)}. Tokens must be non-empty single CSS class names."
-                );
-            }
-
             if (column <= 0)
             {
                 throw new InvalidOperationException(

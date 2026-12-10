@@ -1,0 +1,243 @@
+﻿@inject Lookups Lookups
+
+<ScrollToTop />
+
+<TelerikForm Model="@Input"
+             AutoComplete="off"
+             Columns="@Columns"
+             Size="@FormSize">
+  <FormItems>
+    <FormGroup LabelText="Entry Point" Class="@EntryPointGroupClass">
+      <FormItem Field="@nameof(Input.OrganisationStructureId)" Class="required-field">
+        <Template>
+          <label for="organisationStructureId" class="k-label k-form-label">Entry Point</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikComboBox Id="organisationStructureId"
+                             Data="@Lookups.EntryPoints"
+                             AdaptiveMode="AdaptiveMode.Auto"
+                             @bind-Value="@Input.OrganisationStructureId"
+                             Width="100%"
+                             Size="@FormSize" />
+
+            <TelerikValidationMessage For="@(() => Input.OrganisationStructureId)" />
+          </div>
+        </Template>
+      </FormItem>
+    </FormGroup>
+
+    @if (Input.OrganisationStructureId != 0)
+    {
+      <FormGroup LabelText="Position Details" Class="@PositionGroupClass">
+        <FormItem Field="@nameof(Input.PositionTypeId)" Class="required-field">
+          <Template>
+            <label for="positionTypeId" class="k-label k-form-label">Type</label>
+
+            <div class="k-form-field-wrap">
+              <TelerikDropDownList Id="positionTypeId"
+                                   Data="@Lookups.PositionTypes"
+                                   AdaptiveMode="AdaptiveMode.Auto"
+                                   @bind-Value="@Input.PositionTypeId"
+                                   Width="100%"
+                                   Size="@FormSize" />
+
+              <TelerikValidationMessage For="@(() => Input.PositionTypeId)" />
+            </div>
+          </Template>
+        </FormItem>
+
+        <FormItem Field="@nameof(Input.AgencyId)" Class="required-field">
+          <Template>
+            @if (Input.PositionTypeId < 3)
+            {
+              <label for="agencyId" class="k-label k-form-label">Agency</label>
+
+              <div class="k-form-field-wrap">
+                <TelerikDropDownList Id="agencyId"
+                                     Data="@Lookups.Agencies"
+                                     AdaptiveMode="AdaptiveMode.Auto"
+                                     @bind-Value="@Input.AgencyId"
+                                     Width="100%"
+                                     Size="@FormSize" />
+
+                <TelerikValidationMessage For="@(() => Input.AgencyId)" />
+              </div>
+            }
+          </Template>
+        </FormItem>
+
+        <FormItem Field="@nameof(Input.PositionId)" Class="required-field">
+          <Template>
+            <label for="positionId" class="k-label k-form-label">Position</label>
+
+            <div class="k-form-field-wrap">
+              <TelerikDropDownList Id="positionId"
+                                   Data="@Lookups.Positions"
+                                   AdaptiveMode="AdaptiveMode.Auto"
+                                   @bind-Value="@Input.PositionId"
+                                   Width="100%"
+                                   Size="@FormSize" />
+
+              <TelerikValidationMessage For="@(() => Input.PositionId)" />
+            </div>
+          </Template>
+        </FormItem>
+
+        <FormItem Field="@nameof(Input.ReportsToPositionId)">
+          <Template>
+            <label for="reportsToPositionId" class="k-label k-form-label">Reports To</label>
+
+            <div class="k-form-field-wrap">
+              <TelerikComboBox Id="reportsToPositionId"
+                               Data="@Lookups.Positions"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               @bind-Value="@Input.ReportsToPositionId"
+                               Width="100%"
+                               Size="@FormSize" />
+
+              <TelerikValidationMessage For="@(() => Input.ReportsToPositionId)" />
+            </div>
+          </Template>
+        </FormItem>
+
+        <FormItem Field="@nameof(Input.PayrollId)">
+          <Template>
+            <label for="payrollId" class="k-label k-form-label">Payroll</label>
+
+            <div class="k-form-field-wrap">
+              <TelerikRadioGroup Id="payrollId"
+                                 Data="@Lookups.PayrollTypes"
+                                 @bind-Value="@Input.PayrollId"
+                                 Size="@FormSize" />
+
+              <TelerikValidationMessage For="@(() => Input.PayrollId)" />
+            </div>
+          </Template>
+        </FormItem>
+      </FormGroup>
+    }
+
+    <FormGroup LabelText="Dates" Class="@DatesGroupClass">
+      <FormItem Field="@nameof(Input.PositionStartDate)" Class="required-field">
+        <Template>
+          <label for="positionStartDate" class="k-label k-form-label">Start Date</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDatePicker Id="positionStartDate"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               Size="@FormSize"
+                               Format="d"
+                               Placeholder=" "
+                               @bind-Value="@Input.PositionStartDate">
+              <DatePickerFormatPlaceholder Year="year" Month="month" Day="day" />
+            </TelerikDatePicker>
+
+            <TelerikValidationMessage For="@(() => Input.PositionStartDate)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.PositionFinishDate)">
+        <Template>
+          <label for="positionFinishDate" class="k-label k-form-label">Finish Date</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDatePicker Id="positionFinishDate"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               Size="@FormSize"
+                               Format="d"
+                               Placeholder=" "
+                               @bind-Value="@Input.PositionFinishDate">
+              <DatePickerFormatPlaceholder Year="year" Month="month" Day="day" />
+            </TelerikDatePicker>
+
+            <TelerikValidationMessage For="@(() => Input.PositionFinishDate)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.ProbationStartDate)">
+        <Template>
+          <label for="probationStartDate" class="k-label k-form-label">Probation Start Date</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDatePicker Id="probationStartDate"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               Size="@FormSize"
+                               Format="d"
+                               Placeholder=" "
+                               @bind-Value="@Input.ProbationStartDate">
+              <DatePickerFormatPlaceholder Year="year" Month="month" Day="day" />
+            </TelerikDatePicker>
+
+            <TelerikValidationMessage For="@(() => Input.ProbationStartDate)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.ProbationEndDate)">
+        <Template>
+          <label for="probationEndDate" class="k-label k-form-label">Probation End Date</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDatePicker Id="probationEndDate"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               Size="@FormSize"
+                               Format="d"
+                               Placeholder=" "
+                               @bind-Value="@Input.ProbationEndDate">
+              <DatePickerFormatPlaceholder Year="year" Month="month" Day="day" />
+            </TelerikDatePicker>
+
+            <TelerikValidationMessage For="@(() => Input.ProbationEndDate)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.EmploymentStartDate)">
+        <Template>
+          <label for="employmentStartDate" class="k-label k-form-label">Employment Start Date</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDatePicker Id="employmentStartDate"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               Size="@FormSize"
+                               Format="d"
+                               Placeholder=" "
+                               @bind-Value="@Input.EmploymentStartDate">
+              <DatePickerFormatPlaceholder Year="year" Month="month" Day="day" />
+            </TelerikDatePicker>
+
+            <TelerikValidationMessage For="@(() => Input.EmploymentStartDate)" />
+          </div>
+        </Template>
+      </FormItem>
+
+      <FormItem Field="@nameof(Input.StartContinuousServiceDate)">
+        <Template>
+          <label for="startContinuousServiceDate" class="k-label k-form-label">Start Continuous Service Date</label>
+
+          <div class="k-form-field-wrap">
+            <TelerikDatePicker Id="startContinuousServiceDate"
+                               AdaptiveMode="AdaptiveMode.Auto"
+                               Size="@FormSize"
+                               Format="d"
+                               Placeholder=" "
+                               @bind-Value="@Input.StartContinuousServiceDate">
+              <DatePickerFormatPlaceholder Year="year" Month="month" Day="day" />
+            </TelerikDatePicker>
+
+            <TelerikValidationMessage For="@(() => Input.StartContinuousServiceDate)" />
+          </div>
+        </Template>
+      </FormItem>
+    </FormGroup>
+
+  </FormItems>
+  <FormItemsTemplate Context="formContext">
+    <VizualFormItemsTemplate FormContext="@formContext"
+                             FormColumns="@Columns"
+                             GroupColumns="@GroupColumns" />
+  </FormItemsTemplate>
+  <FormButtons />
+</TelerikForm>

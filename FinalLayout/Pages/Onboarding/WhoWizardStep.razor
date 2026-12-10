@@ -1,5 +1,4 @@
-﻿@using FinalLayout.Components.Forms
-@inject Lookups Lookups
+﻿@inject Lookups Lookups
 
 <ScrollToTop />
 
@@ -109,6 +108,7 @@
   </FormItems>
   <FormButtons />
   <FormItemsTemplate Context="formContext">
-    <VizualFormItemsTemplate FormContext="@formContext" FormColumns="@Columns" />
+    <VizualFormItemsTemplate FormContext="@formContext"
+                             FormColumns="@Columns" />
   </FormItemsTemplate>
 </TelerikForm>

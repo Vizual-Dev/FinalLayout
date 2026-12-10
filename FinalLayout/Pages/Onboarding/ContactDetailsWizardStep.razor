@@ -1,13 +1,9 @@
-﻿@using FinalLayout.Components.Forms
-@inject Lookups Lookups
-
-<ScrollToTop />
+﻿<ScrollToTop />
 
 <TelerikForm Model="@Input"
              AutoComplete="off"
              Columns="@Columns"
-             Size="@FormSize"
-             @key="@Columns">
+             Size="@FormSize">
   <FormItems>
     <FormGroup LabelText="Address" Class="@AddressGroupClass">
       <FormItem Field="@nameof(Input.AddressLine1)" LabelText="House Name" />

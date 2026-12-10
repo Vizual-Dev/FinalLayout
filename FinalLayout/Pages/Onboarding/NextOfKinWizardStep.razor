@@ -6,13 +6,13 @@
              TItem="@NextOfKinDto"
              EditMode="@GridEditMode.Popup"
              Data="@Input.NextOfKin"
-             Size="@FormSize"
-             @key="@Columns">
+             Size="@FormSize">
   <GridToolBarTemplate>
     <GridCommandButton Icon="@SvgIcon.Plus" OnClick="@(() => _dataManager.AddItemAsync())">Add Item</GridCommandButton>
   </GridToolBarTemplate>
   <GridSettings>
     <GridPopupEditSettings Title="Next of kin"
+                           Class="responsive-edit-popup"
                            Width="600px" />
     <GridPopupEditFormSettings Context="formContext"
                                ButtonsLayout="FormButtonsLayout.End">
@@ -33,7 +33,7 @@
                        OnValidSubmit="@_dataManager.OnValidFormSubmitHandlerAsync">
             <FormItems>
               <FormGroup LabelText="Details">
-                <FormItem Field="@nameof(_dataManager.GridEditItem.RelationshipId)">
+                <FormItem Field="@nameof(_dataManager.GridEditItem.RelationshipId)" Class="required-field">
                   <Template>
                     <label for="relationshipId" class="k-label k-form-label">Relationship</label>
 
@@ -86,7 +86,8 @@
               </FormGroup>
             </FormItems>
             <FormItemsTemplate Context="templateContext">
-              <VizualFormItemsTemplate FormContext="@templateContext" FormColumns="2" />
+              <VizualFormItemsTemplate FormContext="@templateContext"
+                                       FormColumns="@ContactDetailsColumns" />
             </FormItemsTemplate>
             <FormButtons />
           </TelerikForm>

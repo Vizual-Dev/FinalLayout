@@ -1,5 +1,5 @@
 ﻿<AppToolbarItem Title="User profile"
-                PopupWidth="260px">
+                PopupWidth="350px">
 
   <ButtonContent>
     <TelerikAvatar Type="@AvatarType.Text"
@@ -33,6 +33,11 @@
       <TelerikButton Icon="@SvgIcon.Gear" FillMode="flat">
         Preferences
       </TelerikButton>
+
+      <div class="user-profile-theme">
+        <TelerikSvgIcon Icon="@SvgIcon.Palette" />
+        <ThemeSelector FillMode="@ThemeConstants.DropDownList.FillMode.Flat" />
+      </div>
 
       <div class="separator"></div>
 

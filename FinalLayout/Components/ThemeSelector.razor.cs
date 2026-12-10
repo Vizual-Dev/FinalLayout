@@ -1,6 +1,7 @@
 ﻿using System.Runtime.InteropServices.JavaScript;
 using FinalLayout.Theme;
 using Microsoft.AspNetCore.Components;
+using Telerik.Blazor;
 
 namespace FinalLayout.Components;
 
@@ -8,6 +9,9 @@ public partial class ThemeSelector(ThemeService themeService) : IAsyncDisposable
 {
     [Parameter]
     public bool Enabled { get; set; } = true;
+
+    [Parameter]
+    public string FillMode { get; set; } = ThemeConstants.DropDownList.FillMode.Solid;
 
     private bool _isLoading;
     private string? _error;

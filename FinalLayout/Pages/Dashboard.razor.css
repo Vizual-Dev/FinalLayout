@@ -1,0 +1,35 @@
+﻿.dashboard-container {
+    container-type: inline-size;
+    container-name: dashboard;
+}
+
+.dashboard-span-3 {
+    grid-column: span 6;
+}
+
+.dashboard-span-4,
+.dashboard-span-8 {
+    grid-column: span 12;
+}
+
+/* Very narrow screens */
+@container dashboard (width < 360px) {
+    .dashboard-span-3 {
+        grid-column: span 12;
+    }
+}
+
+/* Wide content area */
+@container dashboard (min-width: 1000px) {
+    .dashboard-span-3 {
+        grid-column: span 3;
+    }
+
+    .dashboard-span-4 {
+        grid-column: span 4;
+    }
+
+    .dashboard-span-8 {
+        grid-column: span 8;
+    }
+}

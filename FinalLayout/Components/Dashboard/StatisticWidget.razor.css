@@ -1,0 +1,15 @@
+﻿.statistic-value {
+    font-size: 2rem;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.statistic-action {
+    text-decoration: none;
+}
+
+    .statistic-action:hover {
+        color: var(--kendo-color-primary);
+        text-decoration: underline;
+    }

@@ -1,0 +1,14 @@
+﻿<StatisticWidget Title="Clocked in"
+                 Value="@ClockedInCount.ToString("N0")"
+                 Description="@Description"
+                 Icon="@SvgIcon.Clock"
+                 Status="@StatisticStatus.Success"
+                 ActionText="View attendance"
+                 ActionUrl="/attendance" />
+
+@code {
+  private int ClockedInCount = 142;
+  private int ScheduledCount = 156;
+
+  private string Description => $"Of {ScheduledCount:N0} scheduled employees";
+}

@@ -1,0 +1,27 @@
+﻿@using Telerik.SvgIcons
+
+<StatisticWidget Title="Pending requests"
+                 Value="@PendingCount.ToString("N0")"
+                 Description="@Description"
+                 Icon="@SvgIcon.Clipboard"
+                 Status="@Status"
+                 ActionText="View requests"
+                 ActionUrl="/requests" />
+
+@code {
+  private int HolidayRequests = 3;
+  private int OvertimeRequests = 2;
+
+  private int PendingCount =>
+      HolidayRequests + OvertimeRequests;
+
+  private string Description =>
+      PendingCount == 0
+          ? "No pending requests"
+          : "Awaiting your approval";
+
+  private StatisticStatus Status =>
+      PendingCount > 0
+          ? StatisticStatus.Normal
+          : StatisticStatus.Success;
+}

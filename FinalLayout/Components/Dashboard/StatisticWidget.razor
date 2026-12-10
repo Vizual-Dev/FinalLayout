@@ -1,0 +1,53 @@
+﻿<DashboardWidget Title="@Title"
+                 Class="@($"statistic-widget {Class}")"
+                 ShowFooter="@HasAction">
+
+  <HeaderContent>
+    @if (Icon is not null)
+    {
+      <span class="k-text-subtle" aria-hidden="true">
+        <TelerikSvgIcon Icon="@Icon"
+                        Size="@ThemeConstants.SvgIcon.Size.Large" />
+      </span>
+    }
+  </HeaderContent>
+
+  <ChildContent>
+
+    <div class="k-d-flex k-flex-col k-gap-1">
+
+      <div class="statistic-value
+        k-font-weight-bold @ValueColorClass">
+        @Value
+      </div>
+
+      @if (!string.IsNullOrWhiteSpace(Description))
+      {
+        <div class="k-text-subtle k-font-size-sm">
+          @Description
+        </div>
+      }
+
+    </div>
+
+  </ChildContent>
+
+  <FooterContent>
+    @if (HasAction)
+    {
+      <a href="@ActionUrl"
+         class="statistic-action k-d-flex
+        k-align-items-center
+        k-justify-content-between
+        k-w-full k-gap-2
+        k-text-subtle k-font-size-sm">
+
+        <span>@ActionText</span>
+
+        <TelerikSvgIcon Icon="@SvgIcon.ArrowRight" />
+
+      </a>
+    }
+  </FooterContent>
+
+</DashboardWidget>

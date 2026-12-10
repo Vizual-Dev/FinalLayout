@@ -1,0 +1,35 @@
+﻿.widget {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+    background-color: var(--kendo-color-surface-alt);
+    border: 1px solid var(--kendo-color-border);
+    border-radius: var(--kendo-border-radius-lg);
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+    .widget-header h3 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+.widget-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.widget-footer {
+    border-top: 1px solid var(--kendo-color-border);
+    padding-top: 0.75rem;
+}

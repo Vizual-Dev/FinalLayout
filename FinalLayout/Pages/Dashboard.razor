@@ -1,0 +1,45 @@
+﻿@page "/dashboard"
+
+@using FinalLayout.Components.Dashboard
+
+<div class="k-font-size-xl k-font-weight-semibold k-mb-1">Good morning, Paul</div>
+<div class="k-mb-4">Here's what's happening across your organisation today.</div>
+
+<div class="dashboard-container">
+
+  <div class="k-d-grid k-grid-cols-12 k-gap-4">
+
+    <div class="dashboard-span-3 k-min-w-0">
+      <ClockedInWidget />
+    </div>
+
+    <div class="dashboard-span-3 k-min-w-0">
+      <AbsentTodayWidget />
+    </div>
+
+    <div class="dashboard-span-3 k-min-w-0">
+      <ExceptionsWidget />
+    </div>
+
+    <div class="dashboard-span-3 k-min-w-0">
+      <PendingRequestsWidget />
+    </div>
+
+    <div class="dashboard-span-8 k-min-w-0">
+      <WeeklyAttendanceWidget />
+    </div>
+
+    <div class="dashboard-span-4 k-min-w-0">
+      <RequiresAttentionWidget />
+    </div>
+
+    <div class="k-col-span-12 k-min-w-0">
+      <QuickActionsWidget />
+    </div>
+
+  </div>
+
+</div>
+
+
+

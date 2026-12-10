@@ -1,0 +1,133 @@
+﻿@using Telerik.SvgIcons
+
+<DashboardWidget Title="Requires attention">
+
+  <HeaderContent>
+    <TelerikSvgIcon Icon="@SvgIcon.Bell"
+                    Class="k-text-subtle" />
+  </HeaderContent>
+
+  <ChildContent>
+
+    @if (OutstandingCount == 0)
+    {
+      <div class="k-d-flex k-flex-col k-align-items-center
+        k-justify-content-center k-gap-2 k-p-6">
+
+        <TelerikSvgIcon Icon="@SvgIcon.CheckCircle"
+                        Size="@ThemeConstants.SvgIcon.Size.ExtraLarge"
+                        Class="k-text-success" />
+
+        <span class="k-font-weight-medium">
+          You're all caught up
+        </span>
+
+        <span class="k-text-subtle k-font-size-sm">
+          Nothing requires your attention.
+        </span>
+
+      </div>
+    }
+    else
+    {
+      <div class="k-d-flex k-flex-col">
+
+        @foreach (var item in Items.Where(x => x.Count > 0))
+        {
+          <a href="@item.Url"
+             class="attention-item k-d-flex
+            k-align-items-center k-gap-3 k-py-3">
+
+            <TelerikSvgIcon Icon="@item.Icon"
+                            Class="k-text-subtle" />
+
+            <span class="k-flex-1">
+              @item.Title
+            </span>
+
+            <span class="attention-count k-rounded-md
+              k-bg-surface k-px-2 k-py-1
+              k-font-weight-semibold @GetColorClass(item.Status)">
+              @item.Count.ToString("N0")
+            </span>
+
+            <TelerikSvgIcon Icon="@SvgIcon.ChevronRight"
+                            Class="k-text-subtle" />
+
+          </a>
+        }
+
+      </div>
+    }
+
+  </ChildContent>
+
+  <FooterContent>
+    @if (OutstandingCount > 0)
+    {
+      <a href="/attention"
+         class="attention-link k-d-flex k-align-items-center
+        k-gap-2 k-font-size-sm k-text-subtle">
+
+        View all outstanding items
+
+        <TelerikSvgIcon Icon="@SvgIcon.ArrowRight" />
+
+      </a>
+    }
+  </FooterContent>
+
+</DashboardWidget>
+
+@code {
+  private readonly List<AttentionItem> Items =
+  [
+      new(
+            "Missing clockings",
+            7,
+            SvgIcon.Clock,
+            "/attendance/exceptions",
+            StatisticStatus.Error),
+
+        new(
+            "Unapproved overtime",
+            5,
+            SvgIcon.Clock,
+            "/overtime/approvals",
+            StatisticStatus.Warning),
+
+        new(
+            "Holiday requests",
+            3,
+            SvgIcon.Calendar,
+            "/absences/requests",
+            StatisticStatus.Normal),
+
+        new(
+            "Timesheet approvals",
+            2,
+            SvgIcon.Clipboard,
+            "/timesheets/approvals",
+            StatisticStatus.Normal)
+  ];
+
+  private int OutstandingCount =>
+      Items.Sum(x => x.Count);
+
+  private static string GetColorClass(StatisticStatus status) =>
+      status switch
+      {
+        StatisticStatus.Success => "k-text-success",
+        StatisticStatus.Warning => "k-text-warning",
+        StatisticStatus.Error => "k-text-error",
+        StatisticStatus.Info => "k-text-info",
+        _ => "k-text-on-app-surface"
+      };
+
+  private sealed record AttentionItem(
+      string Title,
+      int Count,
+      ISvgIcon Icon,
+      string Url,
+      StatisticStatus Status);
+}

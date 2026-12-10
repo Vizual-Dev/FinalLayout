@@ -1,0 +1,156 @@
+﻿@using Telerik.SvgIcons
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<DashboardWidget Title="Attendance this week">
+
+  <HeaderContent>
+    <TelerikSvgIcon Icon="@SvgIcon.Graph"
+                    Class="k-text-subtle" />
+  </HeaderContent>
+
+  <ChildContent>
+
+    <div @ref="_chartContainer" style="min-width: 0;">
+      <TelerikChart @ref="_chart"
+                    Width="100%"
+                    Height="280px"
+                    Transitions="@_transitionsEnabled">
+
+        <ChartSeriesItems>
+
+          <ChartSeries Type="@ChartSeriesType.Column"
+                       Name="Scheduled"
+                       Data="@Attendance"
+                       Field="@nameof(DailyAttendance.Scheduled)"
+                       CategoryField="@nameof(DailyAttendance.Day)"
+                       Gap="1.5"
+                       Spacing="0.2" />
+
+          <ChartSeries Type="@ChartSeriesType.Column"
+                       Name="Attended"
+                       Data="@Attendance"
+                       Field="@nameof(DailyAttendance.Attended)"
+                       CategoryField="@nameof(DailyAttendance.Day)" />
+
+        </ChartSeriesItems>
+
+        <ChartValueAxes>
+          <ChartValueAxis Min="0">
+            <ChartValueAxisLabels Format="{0:N0}" />
+          </ChartValueAxis>
+        </ChartValueAxes>
+
+        <ChartCategoryAxes>
+          <ChartCategoryAxis>
+            <ChartCategoryAxisMajorGridLines Visible="false" />
+          </ChartCategoryAxis>
+        </ChartCategoryAxes>
+
+        <ChartLegend Position="@ChartLegendPosition.Bottom" />
+
+        <ChartTooltip Visible="true"
+                      Shared="true" />
+
+      </TelerikChart>
+    </div>
+
+  </ChildContent>
+
+  <FooterContent>
+
+    <a href="/attendance"
+       class="attendance-link k-d-flex k-align-items-center
+      k-gap-2 k-font-size-sm k-text-subtle">
+
+      View attendance
+
+      <TelerikSvgIcon Icon="@SvgIcon.ArrowRight" />
+
+    </a>
+
+  </FooterContent>
+
+</DashboardWidget>
+
+@code {
+  private ElementReference _chartContainer;
+  private TelerikChart? _chart;
+  private WeeklyAttendanceChartInterop? _chartInterop;
+  private DotNetObjectReference<WeeklyAttendanceWidget>? _dotNetRef;
+  private Task? _initialization;
+  private bool _disposed;
+  private bool _transitionsEnabled = true;
+  private bool _resizeRefreshPending;
+
+  protected override async Task OnAfterRenderAsync(bool firstRender)
+  {
+    if (firstRender)
+    {
+      _dotNetRef = DotNetObjectReference.Create(this);
+      _chartInterop = new WeeklyAttendanceChartInterop(JS);
+      _initialization = _chartInterop.InitializeAsync(_chartContainer, _dotNetRef);
+      await _initialization;
+    }
+
+    if (!firstRender && !_disposed && _resizeRefreshPending)
+    {
+      _resizeRefreshPending = false;
+      _chart?.Refresh();
+    }
+  }
+
+  [JSInvokable]
+  public Task RefreshChartAsync() => InvokeAsync(() =>
+  {
+    if (_disposed)
+      return;
+
+    if (_transitionsEnabled)
+    {
+      _transitionsEnabled = false;
+      _resizeRefreshPending = true;
+      StateHasChanged();
+    }
+    else if (!_resizeRefreshPending)
+    {
+      _chart?.Refresh();
+    }
+  });
+
+  public async ValueTask DisposeAsync()
+  {
+    _disposed = true;
+    try
+    {
+      if (_initialization is not null)
+        await _initialization;
+    }
+    finally
+    {
+      try
+      {
+        if (_chartInterop is not null)
+          await _chartInterop.DisposeAsync();
+      }
+      finally
+      {
+        _dotNetRef?.Dispose();
+      }
+    }
+  }
+
+  private readonly List<DailyAttendance> Attendance =
+  [
+      new("Mon", 156, 148),
+        new("Tue", 154, 149),
+        new("Wed", 156, 142),
+        new("Thu", 152, 146),
+        new("Fri", 148, 140)
+  ];
+
+  private sealed record DailyAttendance(
+      string Day,
+      int Scheduled,
+      int Attended);
+}

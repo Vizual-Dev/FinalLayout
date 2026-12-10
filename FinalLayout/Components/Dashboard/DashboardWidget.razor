@@ -1,0 +1,25 @@
+﻿<div class="widget @Class">
+  @if (!string.IsNullOrWhiteSpace(Title))
+  {
+    <div class="widget-header">
+      <h3>@Title</h3>
+
+      @HeaderContent
+    </div>
+  }
+
+  <div class="widget-content">
+    @ChildContent
+  </div>
+
+  @if (ShowFooter && FooterContent is not null)
+  {
+    <div class="widget-footer k-d-flex
+      k-align-items-center
+      k-justify-content-end k-gap-2 k-pt-3">
+
+      @FooterContent
+
+    </div>
+  }
+</div>

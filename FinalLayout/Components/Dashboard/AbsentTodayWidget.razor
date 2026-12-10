@@ -1,0 +1,26 @@
+﻿@using Telerik.SvgIcons
+
+<StatisticWidget Title="Absent today"
+                 Value="@TotalAbsent.ToString("N0")"
+                 Description="@Description"
+                 Icon="@SvgIcon.Calendar"
+                 Status="@Status"
+                 ActionText="View absences"
+                 ActionUrl="/absences" />
+
+@code {
+  private int PlannedAbsences = 6;
+  private int UnplannedAbsences = 2;
+
+  private int TotalAbsent =>
+      PlannedAbsences + UnplannedAbsences;
+
+  private string Description =>
+      $"{PlannedAbsences:N0} planned, " +
+      $"{UnplannedAbsences:N0} unplanned";
+
+  private StatisticStatus Status =>
+      UnplannedAbsences > 0
+          ? StatisticStatus.Warning
+          : StatisticStatus.Normal;
+}

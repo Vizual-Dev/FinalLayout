@@ -1,0 +1,28 @@
+﻿@using Telerik.SvgIcons
+
+<StatisticWidget Title="Exceptions"
+                 Value="@ExceptionCount.ToString("N0")"
+                 Description="@Description"
+                 Icon="@SvgIcon.ExclamationCircle"
+                 Status="@Status"
+                 ActionText="Review exceptions"
+                 ActionUrl="/attendance/exceptions" />
+
+@code {
+  private int ExceptionCount = 12;
+  private int CriticalCount = 7;
+
+  private string Description =>
+      ExceptionCount == 0
+          ? "No outstanding exceptions"
+          : CriticalCount > 0
+              ? $"{CriticalCount:N0} require immediate attention"
+              : "Awaiting review";
+
+  private StatisticStatus Status =>
+      CriticalCount > 0
+          ? StatisticStatus.Error
+          : ExceptionCount > 0
+              ? StatisticStatus.Warning
+              : StatisticStatus.Success;
+}

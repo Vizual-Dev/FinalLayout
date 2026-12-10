@@ -1,0 +1,28 @@
+﻿.attention-item {
+    color: var(--kendo-color-on-app-surface);
+    text-decoration: none;
+    transition: color 0.15s ease-in-out;
+}
+
+    .attention-item + .attention-item {
+        border-top: 1px solid var(--kendo-color-border);
+    }
+
+    .attention-item:hover {
+        color: var(--kendo-color-primary);
+    }
+
+.attention-count {
+    min-width: 2rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.attention-link {
+    text-decoration: none;
+}
+
+    .attention-link:hover {
+        color: var(--kendo-color-primary);
+        text-decoration: underline;
+    }

@@ -3,6 +3,7 @@ using FinalLayout.State;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using Telerik.Blazor.Components;
+using Telerik.SvgIcons;
 
 namespace FinalLayout.Layout;
 
@@ -36,6 +37,8 @@ public partial class MainLayout(
         navigationContext.CurrentNode is { Parent.Kind: NavNodeKind.Hub } node
             ? node.Parent
             : navigationContext.CurrentNode;
+
+    private ISvgIcon MenuIcon => ShellState.DrawerExpanded ? SvgIcon.X : SvgIcon.Menu;
 
     protected override void OnInitialized()
     {

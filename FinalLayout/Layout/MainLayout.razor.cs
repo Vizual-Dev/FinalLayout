@@ -79,7 +79,7 @@ public partial class MainLayout(
         {
             navigationManager.NavigateTo(Routes.AppRelative(item.Route));
 
-            if (!DrawerMiniMode && ShellState.DrawerExpanded && item.Children.Count == 0)
+            if (!DrawerMiniMode && ShellState.DrawerExpanded) // && item.Children.Count == 0)
             {
                 await _drawer.CollapseAsync();
             }

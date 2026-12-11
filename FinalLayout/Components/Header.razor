@@ -1,10 +1,12 @@
 ﻿@inject IStringLocalizer<Header> Localizer
 
-<NavBreadcrumbs />
-<div class="heading-continer">
-  <div class="heading-text">@Localizer[Text]</div>
-  @if (!string.IsNullOrWhiteSpace(Description))
-  {
-    <div class="heading-description">@Localizer[Description]</div>
-  }
+<div class="header">
+  <NavBreadcrumbs />
+  <div class="heading-continer">
+    <div class="heading-text">@Localizer[Text]</div>
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+      <div class="heading-description">@Localizer[Description]</div>
+    }
+  </div>
 </div>

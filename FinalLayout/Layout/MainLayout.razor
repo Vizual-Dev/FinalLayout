@@ -114,7 +114,7 @@ else
                     }
                   </li>
 
-                  @if (ShellState.DrawerExpanded && item.Kind == NavNodeKind.Hub && IsActiveOrAncestor(item))
+                  @* @if (ShellState.DrawerExpanded && item.Kind == NavNodeKind.Hub && IsActiveOrAncestor(item))
                   {
                     @foreach (var subItem in item.Children)
                     {
@@ -132,7 +132,7 @@ else
                         </div>
                       </li>
                     }
-                  }
+                  } *@
                 }
               }
             </ul>

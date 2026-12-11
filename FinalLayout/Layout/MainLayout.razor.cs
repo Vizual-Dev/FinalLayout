@@ -42,14 +42,14 @@ public partial class MainLayout(
 
     protected override void OnInitialized()
     {
-        _topLevelPages = navigationTree
-            .Roots.Where(node => node.Kind != NavNodeKind.Group)
-            .ToList();
+        _topLevelPages = [.. navigationTree.Roots.Where(node => node.Kind != NavNodeKind.Group)];
 
-        _groupSections = navigationTree
-            .Roots.Where(node => node.Kind == NavNodeKind.Group && node.Children.Count > 0)
-            .Select(group => group.Children)
-            .ToList();
+        _groupSections =
+        [
+            .. navigationTree
+                .Roots.Where(node => node.Kind == NavNodeKind.Group && node.Children.Count > 0)
+                .Select(group => group.Children),
+        ];
 
         _drawerItems = [.. _topLevelPages, .. _groupSections.SelectMany(section => section)];
 

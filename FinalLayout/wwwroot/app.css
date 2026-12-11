@@ -87,8 +87,8 @@ h1:focus {
     column-gap: inherit;
 }
 
-.k-form-fieldset{
-    margin-top: 0!important;
+.k-form-fieldset {
+    margin-top: 0 !important;
 }
 
 .well {
@@ -133,6 +133,15 @@ h1:focus {
 .k-adaptive-actionsheet .k-actionsheet-content {
     padding-inline: 0;
 }
+
+.k-wizard {
+    padding: 0;
+}
+
+.k-wizard-horizontal .k-wizard-steps {
+    margin-block-start: var(--kendo-spacing-2);
+}
+
 
 @media (max-width: 767.98px) {
     .k-window.responsive-edit-popup {

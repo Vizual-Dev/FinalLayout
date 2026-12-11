@@ -1,0 +1,10 @@
+﻿@inject Lookups Lookups
+
+@if (AppState.NumberOfRoles > 1)
+{
+  <TelerikSegmentedControl Data="@Lookups.Roles.Take(AppState.NumberOfRoles)"
+                           Size="@ThemeConstants.SegmentedControl.Size.Small"
+                           Class="@Class"
+                           @bind-Value="@AppState.SelectedRole" />
+
+}

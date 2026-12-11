@@ -18,7 +18,9 @@ builder.Services.AddScoped(sp => new HttpClient
 builder.Services.AddTelerikBlazor();
 
 builder.Services.AddObservableState<ShellState>();
+builder.Services.AddObservableState<AppState>();
 builder.Services.AddObservableState<ResponsiveState>();
+
 builder.Services.AddSingleton<ThemeService>();
 builder.Services.AddSingleton(AppNavigation.Build());
 builder.Services.AddScoped<NavigationContext>();

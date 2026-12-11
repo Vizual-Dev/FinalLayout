@@ -1,4 +1,6 @@
-﻿namespace FinalLayout;
+﻿using FinalLayout.Models;
+
+namespace FinalLayout;
 
 public class Lookups
 {
@@ -59,5 +61,45 @@ public class Lookups
         new() { Value = 1, Text = "Parent" },
         new() { Value = 2, Text = "Sibling" },
         new() { Value = 3, Text = "Spouse" },
+    ];
+
+    public IReadOnlyList<SegmentItem> Roles { get; } =
+    [
+        new()
+        {
+            Value = "1",
+            Title = "Employee",
+            Icon = MySvgIcons.User,
+        },
+        new()
+        {
+            Value = "2",
+            Title = "Superuser",
+            Icon = MySvgIcons.UserShield,
+        },
+        new()
+        {
+            Value = "3",
+            Title = "System Administaror",
+            Icon = MySvgIcons.UserGear,
+        },
+        new()
+        {
+            Value = "4",
+            Title = "Line Manager",
+            Icon = MySvgIcons.UserClock,
+        },
+        new()
+        {
+            Value = "5",
+            Title = "Process Manager",
+            Icon = MySvgIcons.UserTag,
+        },
+        new()
+        {
+            Value = "6",
+            Title = "Reporter",
+            Icon = MySvgIcons.ChartUser,
+        },
     ];
 }

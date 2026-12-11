@@ -1,0 +1,13 @@
+﻿@attribute [Microsoft.AspNetCore.Components.Route(Routes.OrganisationStructure)]
+@inject IStringLocalizer<OrganisationStructure> Localizer
+
+<PageTitle>@Localizer[_node.Text] | Captureit</PageTitle>
+
+<SectionContent SectionName="BlazorSections.Header">
+  <Header Text="@_node.Text" Description="@_node.Description" />
+</SectionContent>
+
+<TelerikQRCode Value="@Url"
+               Size="200px" />
+
+<div>@Url</div>

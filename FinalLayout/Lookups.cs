@@ -63,43 +63,73 @@ public class Lookups
         new() { Value = 3, Text = "Spouse" },
     ];
 
-    public IReadOnlyList<SegmentItem> Roles { get; } =
+    public IReadOnlyList<UserPosition> UserPositions { get; } =
     [
         new()
         {
-            Value = "1",
-            Title = "Employee",
-            Icon = MySvgIcons.User,
+            Id = "1",
+            Name = "Cleaner",
+            Icon = MySvgIcons.ForkKnife,
+            Roles =
+            [
+                new UserRole()
+                {
+                    Id = "1",
+                    Name = "Employee",
+                    Icon = MySvgIcons.User,
+                },
+                new UserRole()
+                {
+                    Id = "2",
+                    Name = "Line Manager",
+                    Icon = MySvgIcons.UserClock,
+                },
+            ],
         },
         new()
         {
-            Value = "2",
-            Title = "Superuser",
-            Icon = MySvgIcons.UserShield,
-        },
-        new()
-        {
-            Value = "3",
-            Title = "System Administaror",
-            Icon = MySvgIcons.UserGear,
-        },
-        new()
-        {
-            Value = "4",
-            Title = "Line Manager",
-            Icon = MySvgIcons.UserClock,
-        },
-        new()
-        {
-            Value = "5",
-            Title = "Process Manager",
-            Icon = MySvgIcons.UserTag,
-        },
-        new()
-        {
-            Value = "6",
-            Title = "Reporter",
-            Icon = MySvgIcons.ChartUser,
+            Id = "2",
+            Name = "Receptionist",
+            Icon = MySvgIcons.MugSaucer,
+            Roles =
+            [
+                new UserRole()
+                {
+                    Id = "3",
+                    Name = "Employee",
+                    Icon = MySvgIcons.User,
+                },
+                new UserRole()
+                {
+                    Id = "4",
+                    Name = "Superuser",
+                    Icon = MySvgIcons.UserShield,
+                },
+                new UserRole()
+                {
+                    Id = "5",
+                    Name = "System Administaror",
+                    Icon = MySvgIcons.UserGear,
+                },
+                new UserRole()
+                {
+                    Id = "6",
+                    Name = "Line Manager",
+                    Icon = MySvgIcons.UserClock,
+                },
+                new UserRole()
+                {
+                    Id = "7",
+                    Name = "Process Manager",
+                    Icon = MySvgIcons.UserTag,
+                },
+                new UserRole()
+                {
+                    Id = "8",
+                    Name = "Reporter",
+                    Icon = MySvgIcons.ChartUser,
+                },
+            ],
         },
     ];
 }

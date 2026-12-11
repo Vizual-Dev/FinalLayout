@@ -2,15 +2,15 @@
 
 public class AppState : ObservableState
 {
-    public string SelectedRole
+    public string PositionId
     {
         get;
         set => SetValue(ref field, value);
     } = "1";
 
-    public int NumberOfRoles
+    public string RoleId
     {
         get;
         set => SetValue(ref field, value);
-    } = 3;
+    } = "1";
 }

@@ -1,10 +1,31 @@
 ﻿@inject Lookups Lookups
 
-@if (AppState.NumberOfRoles > 1)
+@if (SelectedPosition is not null)
 {
-  <TelerikSegmentedControl Data="@Lookups.Roles.Take(AppState.NumberOfRoles)"
-                           Size="@ThemeConstants.SegmentedControl.Size.Small"
-                           Class="@Class"
-                           @bind-Value="@AppState.SelectedRole" />
+  @if (Positions.Count > 1)
+  {
+    <div class="positions">
+      <TelerikSegmentedControl Data="@Positions"
+                               TValue="string"
+                               TItem="UserPosition"
+                               ValueField="Id"
+                               TitleField="Name"
+                               Size="@ThemeConstants.SegmentedControl.Size.Small"
+                               Class="@Class"
+                               Value="@AppState.PositionId"
+                               ValueChanged="@OnPositionChanged" />
+    </div>
+  }
 
+  @if (Positions.Count > 1 || SelectedPosition.Roles.Count > 1)
+  {
+    <TelerikSegmentedControl Data="@SelectedPosition.Roles"
+                             ValueField="Id"
+                             TitleField="Name"
+                             Size="@ThemeConstants.SegmentedControl.Size.Small"
+                             Class="@Class"
+                             @bind-Value="@AppState.RoleId" />
+  }
 }
+
+

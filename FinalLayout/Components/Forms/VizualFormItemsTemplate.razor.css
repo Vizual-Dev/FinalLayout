@@ -8,6 +8,20 @@
     height: 100%;
 }
 
+.vizual-form-width-limit {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(var(--vizual-form-column-count), minmax(0, var(--vizual-form-column-max-width)));
+    width: 100%;
+    max-width: max-content;
+    min-width: 0;
+    justify-self: start;
+}
+
+.vizual-form-width-limit:not(.vizual-form-columns) {
+    column-gap: inherit;
+}
+
 .vizual-form-column {
     display: flex;
     flex-direction: column;

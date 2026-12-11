@@ -1,6 +1,6 @@
 ﻿@if (UseColumnStacks)
 {
-  <div class="vizual-form-columns" data-columns="@FormColumns">
+  <div class="@ColumnsClass" style="@ColumnWidthStyle" data-columns="@FormColumns">
     @for (var columnIndex = 0; columnIndex < ColumnStacks.Count; columnIndex++)
     {
       var columnItems = ColumnStacks[columnIndex];
@@ -14,25 +14,36 @@
     }
   </div>
 }
+else if (MaxColumnWidth.HasValue)
+{
+  <div class="vizual-form-width-limit" style="@ColumnWidthStyle" data-columns="@FormColumns">
+    @RenderVisibleItems()
+  </div>
+}
 else
 {
-  var formGroupIndex = 0;
-
-  foreach (IFormItemBase item in VisibleItems)
-  {
-    var isGroup = item is IFormGroup;
-    var addTopMargin = isGroup && FormColumns == 1 && formGroupIndex > 0;
-
-    @RenderFormItem(item, addTopMargin)
-
-    if (isGroup)
-    {
-      formGroupIndex += 1;
-    }
-  }
+  @RenderVisibleItems()
 }
 
 @code {
+  private RenderFragment RenderVisibleItems() => __builder =>
+  {
+    var formGroupIndex = 0;
+
+    foreach (IFormItemBase item in VisibleItems)
+    {
+      var isGroup = item is IFormGroup;
+      var addTopMargin = isGroup && FormColumns == 1 && formGroupIndex > 0;
+
+      @RenderFormItem(item, addTopMargin)
+
+      if (isGroup)
+      {
+        formGroupIndex += 1;
+      }
+    }
+  };
+
   private RenderFragment RenderFormItem(IFormItemBase item, bool addTopMargin) => __builder =>
   {
     if (item is IFormGroup groupItem)

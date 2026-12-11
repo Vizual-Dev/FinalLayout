@@ -14,6 +14,13 @@ public partial class VizualFormItemsTemplate
     [Parameter]
     public int FormColumns { get; set; } = 1;
 
+    /// <summary>
+    /// Maximum width of each top-level column in pixels.
+    /// Null leaves the layout unrestricted.
+    /// </summary>
+    [Parameter]
+    public int? MaxColumnWidth { get; set; }
+
     [Parameter]
     public IReadOnlyDictionary<string, int>? GroupColumns { get; set; }
 
@@ -29,10 +36,37 @@ public partial class VizualFormItemsTemplate
 
     private IReadOnlyList<IFormItemBase> VisibleItems => _visibleItems;
 
+    private string ColumnsClass => MaxColumnWidth.HasValue
+        ? "vizual-form-columns vizual-form-width-limit"
+        : "vizual-form-columns";
+
+    private string? ColumnWidthStyle => MaxColumnWidth is int width
+        ? FormattableString.Invariant(
+            $"--vizual-form-column-count: {FormColumns}; --vizual-form-column-max-width: {width}px;"
+        )
+        : null;
+
     protected override void OnParametersSet()
     {
         _columnStacks = [];
         _visibleItems = [];
+
+        if (MaxColumnWidth.HasValue)
+        {
+            if (MaxColumnWidth.Value <= 0)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(MaxColumnWidth)} must be greater than 0, but was {MaxColumnWidth.Value}."
+                );
+            }
+
+            if (FormColumns <= 0)
+            {
+                throw new InvalidOperationException(
+                    $"{nameof(FormColumns)} must be greater than 0 when {nameof(MaxColumnWidth)} is configured, but was {FormColumns}."
+                );
+            }
+        }
 
         if (HiddenGroups is { Count: > 0 })
         {

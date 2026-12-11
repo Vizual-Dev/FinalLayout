@@ -70,11 +70,16 @@ public partial class MainLayout(
         await _drawer.ToggleAsync();
     }
 
-    private void OnItemSelected(NavNode item)
+    private async Task OnItemSelectedAsync(NavNode item)
     {
         if (item.Route is not null)
         {
             navigationManager.NavigateTo(item.Route);
+
+            if (item.Children.Count == 0)
+            {
+                await _drawer.CollapseAsync();
+            }
         }
     }
 

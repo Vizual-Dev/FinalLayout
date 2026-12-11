@@ -75,7 +75,7 @@ else
             var localizedItemText = Localizer[item.Text].Value;
 
             <li @key="item.Key"
-                @onclick="@(() => OnItemSelected(item))"
+                @onclick="@(() => OnItemSelectedAsync(item))"
                 class="k-drawer-item nav-drawer-item @GetTooltipClass() @GetSelectedItemClass(item)"
                 role="menuitem"
                 title="@localizedItemText"
@@ -113,7 +113,7 @@ else
                   var localizedItemText = Localizer[item.Text].Value;
 
                   <li @key="item.Key"
-                      @onclick="@(() => OnItemSelected(item))"
+                      @onclick="@(() => OnItemSelectedAsync(item))"
                       class="k-drawer-item nav-drawer-item @GetTooltipClass() @GetSelectedItemClass(item)"
                       role="menuitem"
                       title="@localizedItemText"
@@ -135,7 +135,7 @@ else
                       var localizedSubItemText = Localizer[subItem.Text].Value;
 
                       <li @key="subItem.Key"
-                          @onclick="@(() => OnItemSelected(subItem))"
+                          @onclick="@(() => OnItemSelectedAsync(subItem))"
                           class="k-drawer-item nav-drawer-item k-ml-4 @GetSelectedItemClass(subItem)"
                           role="menuitem"
                           aria-label="@(DrawerMiniMode ? localizedSubItemText : null)">

@@ -74,7 +74,7 @@ public partial class MainLayout(
     {
         if (item.Route is not null)
         {
-            navigationManager.NavigateTo(item.Route);
+            navigationManager.NavigateTo(Routes.AppRelative(item.Route));
 
             if (!DrawerMiniMode && ShellState.DrawerExpanded && item.Children.Count == 0)
             {

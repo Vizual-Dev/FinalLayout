@@ -6,7 +6,7 @@
         @foreach (var node in Nodes)
         {
             <div @key="node.Key" class="nav-tile">
-                <a class="nav-tile-link" href="@node.Route">
+                <a class="nav-tile-link" href="@Routes.AppRelative(node.Route ?? "/")">
                     @if (node.Icon is not null)
                     {
                         <div class="nav-tile-icon">
@@ -26,7 +26,7 @@
                     <div class="nav-tile-actions">
                         @foreach (var action in node.Actions)
                         {
-                            <a @key="action.Route" class="nav-tile-action" href="@action.Route">
+                            <a @key="action.Route" class="nav-tile-action" href="@Routes.AppRelative(action.Route ?? "/")">
                                 <TelerikSvgIcon Icon="@action.Icon" Size="@ThemeConstants.SvgIcon.Size.Small" />
                                 <span>@Localizer[action.Text]</span>
                             </a>

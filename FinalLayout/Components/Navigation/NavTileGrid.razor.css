@@ -85,6 +85,8 @@
         padding: var(--kendo-spacing-4);
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        flex-grow: 1;
+        align-content: start;
     }
 
     .home-section .nav-tile-link {

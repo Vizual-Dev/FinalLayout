@@ -38,5 +38,5 @@ public static class Routes
         return $"/hub/{Uri.EscapeDataString(key)}";
     }
 
-    public static string AppRelative(string path) => path.TrimStart('/');
+    public static string AppRelative(string path) => path == "/" ? "." : path.TrimStart('/');
 }

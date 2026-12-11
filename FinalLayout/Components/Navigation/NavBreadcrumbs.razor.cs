@@ -39,7 +39,11 @@ public partial class NavBreadcrumbs(
         var home = navigationTree.Find(NavKeys.Home);
         var items = new List<BreadcrumbItem>
         {
-            new() { Text = localizer[home.Text].Value, Url = home.Route ?? Routes.Home },
+            new()
+            {
+                Text = localizer[home.Text].Value,
+                Url = Routes.AppRelative(home.Route ?? Routes.Home),
+            },
         };
 
         foreach (var node in navigationContext.CurrentPath)
@@ -53,7 +57,7 @@ public partial class NavBreadcrumbs(
                 new BreadcrumbItem
                 {
                     Text = localizer[node.Text].Value,
-                    Url = node.Route ?? string.Empty,
+                    Url = Routes.AppRelative(node.Route ?? string.Empty),
                 }
             );
         }

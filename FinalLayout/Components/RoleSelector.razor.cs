@@ -7,6 +7,9 @@ namespace FinalLayout.Components;
 public partial class RoleSelector(Lookups lookups)
 {
     [Parameter]
+    public bool ShowDivider { get; set; }
+
+    [Parameter]
     public string? Class { get; set; }
 
     [CascadingParameter]
@@ -15,6 +18,8 @@ public partial class RoleSelector(Lookups lookups)
     private IReadOnlyList<UserPosition> Positions => lookups.UserPositions;
 
     private UserPosition? SelectedPosition { get; set; }
+
+    private string? PositionsClass => ShowDivider ? "positions" : null;
 
     protected override void OnInitialized()
     {

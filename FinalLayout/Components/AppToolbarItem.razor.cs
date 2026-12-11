@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Telerik.Blazor.Components;
-using Telerik.SvgIcons;
 
 namespace FinalLayout.Components;
 
@@ -14,7 +13,7 @@ public partial class AppToolbarItem
     public string Title { get; set; } = string.Empty;
 
     [Parameter]
-    public ISvgIcon? Icon { get; set; }
+    public object? Icon { get; set; }
 
     [Parameter]
     public string PopupWidth { get; set; } = "280px";

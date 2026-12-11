@@ -4,7 +4,7 @@
 {
   @if (Positions.Count > 1)
   {
-    <div class="positions">
+    <div class="@PositionsClass">
       <TelerikSegmentedControl Data="@Positions"
                                TValue="string"
                                TItem="UserPosition"

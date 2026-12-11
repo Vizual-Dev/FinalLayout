@@ -29,7 +29,8 @@ public sealed class NavigationContext : IDisposable
 
     private void Update(string uri)
     {
-        CurrentNode = _tree.FindByUrl(uri);
+        var relativeUri = _navigationManager.ToBaseRelativePath(uri);
+        CurrentNode = _tree.FindByUrl(relativeUri.Length == 0 ? Routes.Home : relativeUri);
         CurrentPath = CurrentNode is not null ? _tree.PathTo(CurrentNode) : [];
     }
 

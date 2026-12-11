@@ -25,7 +25,7 @@ public static class ThemeCatalog
         new("aqua-dark", "Aqua Dark"),
     ];
 
-    public static ThemeSwatch Default { get; } = Swatches.Single(x => x.Id == "main");
+    public static ThemeSwatch Default { get; } = Swatches.Single(x => x.Id == "dataviz-v4");
 
     public static ThemeSwatch GetById(string id)
     {

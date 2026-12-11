@@ -76,7 +76,7 @@ public partial class MainLayout(
         {
             navigationManager.NavigateTo(item.Route);
 
-            if (item.Children.Count == 0)
+            if (!DrawerMiniMode && ShellState.DrawerExpanded && item.Children.Count == 0)
             {
                 await _drawer.CollapseAsync();
             }
